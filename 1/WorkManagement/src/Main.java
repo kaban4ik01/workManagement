@@ -78,7 +78,7 @@ public class Main {
                     System.out.println("Краткий объект через EmployeeMapper.toShort(): " + shortEmployee);
                     System.out.println("Краткое ФИО через getShortName(): " + shortEmployee.getShortName());
                     System.out.println("Телефон через getPhone(): " + shortEmployee.getPhone());
-                    shortEmployee.setShortName("Петров П. П.");
+                    shortEmployee.setShortName("Журкин И. С.");
                     shortEmployee.setPhone("8 (999) 123-45-68");
                     System.out.println("После setShortName() и setPhone(): " + shortEmployee);
                     System.out.println("Исходный сотрудник после изменения краткого объекта: " + employee);
