@@ -3,12 +3,25 @@ package model;
 import java.util.Objects;
 
 public class EmployeeShort {
+    private final long employeeId;
     private String shortName;
     private String phone;
 
     public EmployeeShort(String shortName, String phone) {
+        this(0, shortName, phone);
+    }
+
+    public EmployeeShort(long employeeId, String shortName, String phone) {
+        if (employeeId < 0) {
+            throw new IllegalArgumentException("ID краткого объекта не может быть отрицательным.");
+        }
+        this.employeeId = employeeId;
         setShortName(shortName);
         setPhone(phone);
+    }
+
+    public long getEmployeeId() {
+        return employeeId;
     }
 
     public String getShortName() {
