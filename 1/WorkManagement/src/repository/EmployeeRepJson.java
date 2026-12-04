@@ -8,7 +8,6 @@ import com.google.gson.JsonParseException;
 import com.google.gson.Strictness;
 import mapper.EmployeeMapper;
 import model.Employee;
-import model.EmployeeData;
 import model.EmployeeShort;
 
 import java.io.IOException;
@@ -117,7 +116,7 @@ public final class EmployeeRepJson {
                 .thenComparingLong(Employee::getEmployeeId));
     }
 
-    public Employee add(EmployeeData data) {
+    public Employee add(Employee employee) {
         long maximum = employees.stream().mapToLong(Employee::getEmployeeId).max().orElse(0);
         long nextId;
         try {
@@ -125,16 +124,16 @@ public final class EmployeeRepJson {
         } catch (ArithmeticException exception) {
             throw new IllegalStateException("Невозможно назначить новый ID: исчерпан диапазон long.", exception);
         }
-        Employee employee = EmployeeMapper.toEmployee(nextId, data);
-        employees.add(employee);
-        return EmployeeMapper.copy(employee);
+        Employee stored = EmployeeMapper.copyWithId(employee, nextId);
+        employees.add(stored);
+        return EmployeeMapper.copy(stored);
     }
 
-    public Employee replaceById(long employeeId, EmployeeData data) {
+    public Employee replaceById(long employeeId, Employee employee) {
         Employee.validateEmployeeId(employeeId);
         for (int i = 0; i < employees.size(); i++) {
             if (employees.get(i).getEmployeeId() == employeeId) {
-                Employee replacement = EmployeeMapper.toEmployee(employeeId, data);
+                Employee replacement = EmployeeMapper.copyWithId(employee, employeeId);
                 employees.set(i, replacement);
                 return EmployeeMapper.copy(replacement);
             }

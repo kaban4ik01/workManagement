@@ -1,106 +1,143 @@
 import model.Employee;
 import model.EmployeeShort;
-import mapper.EmployeeMapper;
+import repository.EmployeeRepJson;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.Strictness;
-
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Path;
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
-public class Main {
+/** Консольное меню первого пункта ЛР2. */
+public final class Main {
+    private Main() {
+    }
+
     public static void main(String[] args) {
+        Path file = Path.of(args.length == 0 ? "data/employees.json" : args[0]);
+        EmployeeRepJson repository = new EmployeeRepJson(file);
+        try {
+            repository.readAll();
+        } catch (IOException exception) {
+            System.out.println("Ошибка загрузки: " + exception.getMessage());
+            return;
+        }
+        System.out.println("Файл: " + file.toAbsolutePath());
+        System.out.println("Загружено сотрудников: " + repository.getCount());
+        boolean changed = false;
         try (Scanner scanner = new Scanner(System.in)) {
-            Gson gson = new GsonBuilder().setStrictness(Strictness.STRICT).create();
-            System.out.println("Создание сотрудника");
-
             while (true) {
-                try {
-                    System.out.println("1 — ввод отдельных полей, 2 — строка через ;, 3 — JSON");
-                    System.out.print("Способ ввода: ");
-                    String choice = scanner.nextLine();
-                    Employee employee;
+                System.out.println("""
 
+                        1 — прочитать файл заново; 2 — сохранить в файл
+                        3 — найти по ID; 4 — страница краткого списка
+                        5 — сортировать по окладу; 6 — добавить
+                        7 — заменить по ID; 8 — удалить по ID
+                        9 — количество сотрудников; 0 — выход
+                        """);
+                System.out.println("Состояние: " + (changed ? "есть несохранённые изменения" : "изменений нет"));
+                String choice = read(scanner, "Команда: ");
+                try {
                     switch (choice) {
                         case "1" -> {
-                            System.out.print("ID сотрудника: ");
-                            long employeeId = Long.parseLong(scanner.nextLine());
-
-                            System.out.print("Фамилия: ");
-                            String lastName = scanner.nextLine();
-
-                            System.out.print("Имя: ");
-                            String firstName = scanner.nextLine();
-
-                            System.out.print("Отчество (можно оставить пустым): ");
-                            String patronymic = scanner.nextLine();
-
-                            System.out.print("Телефон (например, 8 (999) 123-45-67 или +79991234567): ");
-                            String phone = scanner.nextLine();
-
-                            System.out.print("Email: ");
-                            String email = scanner.nextLine();
-
-                            System.out.print("Оклад (например, 50000.00; можно оставить пустым): ");
-                            String salaryText = scanner.nextLine();
-                            BigDecimal salary = salaryText.isBlank() ? null : new BigDecimal(salaryText);
-
-                            employee = new Employee(
-                                    employeeId, lastName, firstName, patronymic, phone, email, salary
-                            );
+                            if (changed && !read(scanner, "Отменить изменения и перечитать файл? да/нет: ")
+                                    .equalsIgnoreCase("да")) {
+                                continue;
+                            }
+                            repository.readAll();
+                            changed = false;
+                            System.out.println("Прочитано сотрудников: " + repository.getCount());
                         }
                         case "2" -> {
-                            System.out.println("Формат: ID;фамилия;имя;отчество;телефон;email;оклад");
-                            System.out.println("Отчество и оклад можно оставить пустыми, сохранив разделители ;.");
-                            System.out.print("Строка данных: ");
-                            employee = new Employee(scanner.nextLine());
+                            repository.writeAll();
+                            changed = false;
+                            System.out.println("Список сохранён.");
                         }
-                        case "3" -> {
-                            System.out.println("Введите JSON одной строкой: employeeId и salary — числа; "
-                                    + "lastName, firstName, patronymic, phone, email — строки. "
-                                    + "Отчество и оклад можно пропустить или указать null.");
-                            JsonObject json = gson.fromJson(scanner.nextLine(), JsonObject.class);
-                            employee = new Employee(json);
+                        case "3" -> System.out.println(repository.getById(readId(scanner))
+                                .map(Employee::toString).orElse("Сотрудник не найден."));
+                        case "4" -> {
+                            int page = Integer.parseInt(read(scanner, "Номер страницы (с 1): "));
+                            int size = Integer.parseInt(read(scanner, "Размер страницы: "));
+                            List<EmployeeShort> employees = repository.getKNShortList(page, size);
+                            if (employees.isEmpty()) {
+                                System.out.println("Страница пуста.");
+                            }
+                            for (EmployeeShort employee : employees) {
+                                System.out.println("ID " + employee.getEmployeeId() + ": " + employee);
+                            }
                         }
-                        default -> throw new IllegalArgumentException("Выберите способ ввода 1, 2 или 3.");
+                        case "5" -> {
+                            String direction = read(scanner, "1 — по возрастанию, 2 — по убыванию: ");
+                            if (!direction.equals("1") && !direction.equals("2")) {
+                                throw new IllegalArgumentException("Выберите 1 или 2.");
+                            }
+                            repository.sortBySalary(direction.equals("1"));
+                            changed = true;
+                            System.out.println("Список отсортирован. Без оклада — в конце.");
+                            // В краткой модели оклада нет, поэтому здесь показываем полные объекты.
+                            for (EmployeeShort employee : repository.getKNShortList(1, Integer.MAX_VALUE)) {
+                                System.out.println(repository.getById(employee.getEmployeeId()).orElseThrow());
+                            }
+                        }
+                        case "6" -> {
+                            Employee employee = repository.add(readData(scanner));
+                            changed = true;
+                            System.out.println("Добавлен сотрудник: " + employee);
+                        }
+                        case "7" -> {
+                            long id = readId(scanner);
+                            if (repository.getById(id).isEmpty()) {
+                                throw new NoSuchElementException("Сотрудник с ID " + id + " не найден.");
+                            }
+                            System.out.println("Введите все новые данные. ID останется прежним.");
+                            Employee employee = repository.replaceById(id, readData(scanner));
+                            changed = true;
+                            System.out.println("Обновлён сотрудник: " + employee);
+                        }
+                        case "8" -> {
+                            repository.deleteById(readId(scanner));
+                            changed = true;
+                            System.out.println("Сотрудник удалён из списка.");
+                        }
+                        case "9" -> System.out.println("Количество: " + repository.getCount());
+                        case "0" -> {
+                            if (changed && read(scanner, "Сохранить изменения перед выходом? да/нет: ")
+                                    .equalsIgnoreCase("да")) {
+                                repository.writeAll();
+                                changed = false;
+                            }
+                            System.out.println(changed ? "Выход без сохранения изменений." : "Работа завершена.");
+                            return;
+                        }
+                        default -> System.out.println("Введите номер команды от 0 до 9.");
                     }
-
-                    System.out.println("Сотрудник успешно создан. ID: " + employee.getEmployeeId());
-                    System.out.println("Полное представление: " + employee);
-                    System.out.println("Краткое представление: " + employee.toShortString());
-                    System.out.println("Сохранённый телефон через getPhone(): " + employee.getPhone());
-
-                    EmployeeShort shortEmployee = EmployeeMapper.toShort(employee);
-                    System.out.println("Краткий объект через EmployeeMapper.toShort(): " + shortEmployee);
-                    System.out.println("Краткое ФИО через getShortName(): " + shortEmployee.getShortName());
-                    System.out.println("Телефон через getPhone(): " + shortEmployee.getPhone());
-                    shortEmployee.setShortName("Журкин И. С.");
-                    shortEmployee.setPhone("8 (999) 123-45-68");
-                    System.out.println("После setShortName() и setPhone(): " + shortEmployee);
-                    System.out.println("Исходный сотрудник после изменения краткого объекта: " + employee);
-                    break;
-
-                } catch (JsonParseException exception) {
-                    System.out.println("Ошибка: введите корректный JSON-объект. "
-                            + "Названия полей и строковые значения должны быть в двойных кавычках.");
-                    System.out.println("Введите данные сотрудника заново.");
-                } catch (NumberFormatException exception) {
-                    System.out.println("Ошибка: ID должен быть целым числом в диапазоне long, "
-                            + "а оклад — числом с точкой в качестве десятичного разделителя.");
-                    System.out.println("Введите данные сотрудника заново.");
-                } catch (IllegalArgumentException exception) {
+                } catch (IOException | IllegalArgumentException | NoSuchElementException | IllegalStateException exception) {
                     System.out.println("Ошибка: " + exception.getMessage());
-                    System.out.println("Введите данные сотрудника заново.");
-                } catch (NoSuchElementException exception) {
-                    System.out.println("Ввод завершён. Сотрудник не создан.");
-                    break;
                 }
             }
+        } catch (NoSuchElementException exception) {
+            System.out.println("Ввод завершён." + (changed ? " Изменения не сохранены." : ""));
         }
     }
 
+    private static Employee readData(Scanner scanner) {
+        String lastName = read(scanner, "Фамилия: ");
+        String firstName = read(scanner, "Имя: ");
+        String patronymic = read(scanner, "Отчество (можно пропустить): ");
+        String phone = read(scanner, "Телефон: ");
+        String email = read(scanner, "Email: ");
+        String salary = read(scanner, "Оклад (например, 50000.00; можно пропустить): ");
+        return new Employee(lastName, firstName, patronymic.isEmpty() ? null : patronymic,
+                phone, email, salary.isEmpty() ? null : new BigDecimal(salary));
+    }
+
+    private static long readId(Scanner scanner) {
+        return Long.parseLong(read(scanner, "ID сотрудника: "));
+    }
+
+    private static String read(Scanner scanner, String prompt) {
+        System.out.print(prompt);
+        return scanner.nextLine().strip();
+    }
 }

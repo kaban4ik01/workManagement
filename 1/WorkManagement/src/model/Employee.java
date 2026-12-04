@@ -20,7 +20,13 @@ public class Employee {
     public Employee(long employeeId, String lastName, String firstName,
                     String patronymic, String phone, String email,
                     BigDecimal salary) {
+        this(lastName, firstName, patronymic, phone, email, salary);
         setEmployeeId(employeeId);
+    }
+
+    /** Новый сотрудник ещё без ID. При добавлении ID назначит репозиторий. */
+    public Employee(String lastName, String firstName, String patronymic,
+                    String phone, String email, BigDecimal salary) {
         setLastName(lastName);
         setFirstName(firstName);
         setPatronymic(patronymic);
