@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" type="device">
   <diagram id="classes" name="Диаграмма классов">
     <mxGraphModel dx="1900" dy="1165" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1900" pageHeight="1165" math="0" shadow="0">
@@ -258,14 +258,6 @@
         <mxCell id="mapper-short" value="«create»" edge="1" parent="1" source="EmployeeMapper" target="EmployeeShort" style="edgeStyle=none;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;fontFamily=Helvetica;fontSize=12;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="employee-short" value="" edge="1" parent="1" source="Employee" target="EmployeeShort" style="edgeStyle=none;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;fontFamily=Helvetica;fontSize=12;exitX=1.0;exitY=0.4253393665158371;exitPerimeter=0;entryX=0.0;entryY=0.45901639344262296;entryPerimeter=0;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1000" y="500" />
-              <mxPoint x="1000" y="700" />
-            </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="employee-validation" value="" edge="1" parent="1" source="Employee" target="EmployeeValidation" style="edgeStyle=none;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;fontFamily=Helvetica;fontSize=12;exitX=1.0;exitY=0.7420814479638009;exitPerimeter=0;entryX=0.0;entryY=0.373134328358209;entryPerimeter=0;">

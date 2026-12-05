@@ -17,7 +17,19 @@ public final class EmployeeMapper {
         if (patronymic != null && !patronymic.isEmpty()) {
             shortName += " " + getInitial(patronymic);
         }
-        return new EmployeeShort(shortName, employee.getPhone());
+        return new EmployeeShort(employee.getEmployeeId(), shortName, employee.getPhone());
+    }
+
+    public static Employee copy(Employee employee) {
+        return copyWithId(employee, employee.getEmployeeId());
+    }
+
+    public static Employee copyWithId(Employee employee, long employeeId) {
+        if (employee == null) {
+            throw new IllegalArgumentException("Сотрудник не должен быть null.");
+        }
+        return new Employee(employeeId, employee.getLastName(), employee.getFirstName(),
+                employee.getPatronymic(), employee.getPhone(), employee.getEmail(), employee.getSalary());
     }
 
     private static String getInitial(String name) {
