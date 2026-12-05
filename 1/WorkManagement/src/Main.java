@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
-/** Консольное меню первого пункта ЛР2. */
 public final class Main {
     private Main() {
     }
@@ -75,7 +74,6 @@ public final class Main {
                             repository.sortBySalary(direction.equals("1"));
                             changed = true;
                             System.out.println("Список отсортирован. Без оклада — в конце.");
-                            // В краткой модели оклада нет, поэтому здесь показываем полные объекты.
                             for (EmployeeShort employee : repository.getKNShortList(1, Integer.MAX_VALUE)) {
                                 System.out.println(repository.getById(employee.getEmployeeId()).orElseThrow());
                             }

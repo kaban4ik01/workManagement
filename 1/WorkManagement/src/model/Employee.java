@@ -24,7 +24,6 @@ public class Employee {
         setEmployeeId(employeeId);
     }
 
-    /** Новый сотрудник ещё без ID. При добавлении ID назначит репозиторий. */
     public Employee(String lastName, String firstName, String patronymic,
                     String phone, String email, BigDecimal salary) {
         setLastName(lastName);

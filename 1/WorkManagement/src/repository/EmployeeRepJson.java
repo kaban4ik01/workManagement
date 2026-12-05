@@ -27,7 +27,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
-/** Один JSON-файл — один список сотрудников. Изменения сохраняются только через writeAll(). */
 public final class EmployeeRepJson {
     private final Path file;
     private final Gson gson = new GsonBuilder().setStrictness(Strictness.STRICT)
@@ -38,7 +37,6 @@ public final class EmployeeRepJson {
         this.file = Objects.requireNonNull(file, "Путь к JSON-файлу обязателен.").toAbsolutePath();
     }
 
-    /** Успешное чтение заменяет список целиком; при ошибке прежний список остаётся. */
     public void readAll() throws IOException {
         List<Employee> loaded = new ArrayList<>();
         if (Files.notExists(file) || Files.size(file) == 0) {
@@ -57,7 +55,6 @@ public final class EmployeeRepJson {
                 if (!element.isJsonObject()) {
                     throw new IllegalArgumentException("Запись №" + position + " должна быть объектом.");
                 }
-                // Конструктор проверяет поля; десериализация напрямую в Employee обошла бы проверки.
                 Employee employee;
                 try {
                     employee = new Employee(element.getAsJsonObject());
@@ -75,7 +72,6 @@ public final class EmployeeRepJson {
         employees = loaded;
     }
 
-    /** Сначала записывается временный файл; основной заменяется только после успешной записи. */
     public void writeAll() throws IOException {
         Files.createDirectories(file.getParent());
         Path temporary = Files.createTempFile(file.getParent(), "employees-", ".tmp");
@@ -87,7 +83,6 @@ public final class EmployeeRepJson {
                 }
                 gson.toJson(array, writer);
             }
-            // Если файловая система не поддерживает атомарную замену, сохраняем старый файл и сообщаем ошибку.
             Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } finally {
             Files.deleteIfExists(temporary);
@@ -100,7 +95,6 @@ public final class EmployeeRepJson {
                 .findFirst().map(EmployeeMapper::copy);
     }
 
-    /** k — номер страницы с 1, n — размер страницы. */
     public List<EmployeeShort> getKNShortList(int k, int n) {
         if (k < 1 || n < 1) {
             throw new IllegalArgumentException("Номер страницы и размер страницы должны быть больше нуля.");
@@ -109,7 +103,6 @@ public final class EmployeeRepJson {
                 .map(EmployeeMapper::toShort).toList();
     }
 
-    /** Без оклада — всегда в конце; при равном окладе сортируем по ID. */
     public void sortBySalary(boolean ascending) {
         Comparator<BigDecimal> salaryOrder = ascending ? Comparator.naturalOrder() : Comparator.reverseOrder();
         employees.sort(Comparator.comparing(Employee::getSalary, Comparator.nullsLast(salaryOrder))
