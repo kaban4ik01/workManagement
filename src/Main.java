@@ -1,6 +1,9 @@
 import model.Employee;
 import model.EmployeeShort;
-import repository.EmployeeRepJson;
+import repository.EmployeeRepFile;
+import serializer.EmployeeSerializer;
+import serializer.EmployeeJsonSerializer;
+import serializer.EmployeeYamlSerializer;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -14,18 +17,26 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        Path file = Path.of(args.length == 0 ? "data/employees.json" : args[0]);
-        EmployeeRepJson repository = new EmployeeRepJson(file);
-        try {
-            repository.readAll();
-        } catch (IOException exception) {
-            System.out.println("Ошибка загрузки: " + exception.getMessage());
-            return;
-        }
-        System.out.println("Файл: " + file.toAbsolutePath());
-        System.out.println("Загружено сотрудников: " + repository.getCount());
         boolean changed = false;
         try (Scanner scanner = new Scanner(System.in)) {
+            String format = args.length == 0 ? read(scanner, "Формат файла: 1 — JSON, 2 — YAML: ")
+                    : (args[0].endsWith(".yaml") || args[0].endsWith(".yml") ? "2" : "1");
+            if (!format.equals("1") && !format.equals("2")) {
+                System.out.println("Выберите 1 или 2.");
+                return;
+            }
+            boolean useYaml = format.equals("2");
+            Path file = Path.of(args.length == 0 ? "data/employees." + (useYaml ? "yaml" : "json") : args[0]);
+            EmployeeSerializer serializer = useYaml ? new EmployeeYamlSerializer(file) : new EmployeeJsonSerializer(file);
+            EmployeeRepFile repository = new EmployeeRepFile(serializer);
+            try {
+                repository.readAll();
+            } catch (IOException exception) {
+                System.out.println("Ошибка загрузки: " + exception.getMessage());
+                return;
+            }
+            System.out.println("Файл: " + file.toAbsolutePath());
+            System.out.println("Загружено сотрудников: " + repository.getCount());
             while (true) {
                 System.out.println("""
 
@@ -53,8 +64,11 @@ public final class Main {
                             changed = false;
                             System.out.println("Список сохранён.");
                         }
-                        case "3" -> System.out.println(repository.getById(readId(scanner))
-                                .map(Employee::toString).orElse("Сотрудник не найден."));
+                        case "3" -> {
+                            long id = readId(scanner);
+                            System.out.println(repository.getById(id)
+                                    .map(Employee::toString).orElse("Сотрудник не найден."));
+                        }
                         case "4" -> {
                             int page = Integer.parseInt(read(scanner, "Номер страницы (с 1): "));
                             int size = Integer.parseInt(read(scanner, "Размер страницы: "));
@@ -79,7 +93,8 @@ public final class Main {
                             }
                         }
                         case "6" -> {
-                            Employee employee = repository.add(readData(scanner));
+                            Employee input = readData(scanner);
+                            Employee employee = repository.add(input);
                             changed = true;
                             System.out.println("Добавлен сотрудник: " + employee);
                         }
@@ -89,7 +104,8 @@ public final class Main {
                                 throw new NoSuchElementException("Сотрудник с ID " + id + " не найден.");
                             }
                             System.out.println("Введите все новые данные. ID останется прежним.");
-                            Employee employee = repository.replaceById(id, readData(scanner));
+                            Employee input = readData(scanner);
+                            Employee employee = repository.replaceById(id, input);
                             changed = true;
                             System.out.println("Обновлён сотрудник: " + employee);
                         }

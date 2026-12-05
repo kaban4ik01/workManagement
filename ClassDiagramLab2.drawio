@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="ЛР2 — делегация">
+    <mxGraphModel grid="1" gridSize="10" page="0" pageWidth="1700" pageHeight="1220">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Main" value="&lt;b&gt;Main&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ main(args: String[]): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="145" width="330" height="81" />
+        </mxCell>
+        <mxCell id="EmployeeRepFile" value="&lt;b&gt;EmployeeRepFile&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− serializer: EmployeeSerializer&lt;br&gt;− employees: List&amp;lt;Employee&amp;gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeRepFile(serializer)&lt;br&gt;+ readAll(): void&lt;br&gt;+ writeAll(): void&lt;br&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ sortBySalary(ascending): void&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;br&gt;+ getCount(): int&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="345" width="420" height="350" />
+        </mxCell>
+        <mxCell id="EmployeeSerializer" value="&lt;b&gt;«interface»&lt;br&gt;EmployeeSerializer&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ readAll(): List&amp;lt;Employee&amp;gt;&lt;br&gt;+ writeAll(employees): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="540" y="345" width="370" height="124" />
+        </mxCell>
+        <mxCell id="EmployeeJsonSerializer" value="&lt;b&gt;EmployeeJsonSerializer&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− file: Path&lt;br&gt;− gson: Gson&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeJsonSerializer(file)&lt;br&gt;+ readAll(): List&amp;lt;Employee&amp;gt;&lt;br&gt;+ writeAll(employees): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="120" y="845" width="350" height="189" />
+        </mxCell>
+        <mxCell id="EmployeeYamlSerializer" value="&lt;b&gt;EmployeeYamlSerializer&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− file: Path&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeYamlSerializer(file)&lt;br&gt;+ readAll(): List&amp;lt;Employee&amp;gt;&lt;br&gt;+ writeAll(employees): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="540" y="845" width="350" height="166" />
+        </mxCell>
+        <mxCell id="EmployeeMapper" value="&lt;b&gt;EmployeeMapper&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;u&gt;+ toShort(employee): EmployeeShort&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ copy(employee): Employee&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ copyWithId(employee, id): Employee&lt;/u&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1020" y="345" width="600" height="127" />
+        </mxCell>
+        <mxCell id="Employee" value="&lt;b&gt;Employee&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− employeeId: long&lt;br&gt;− lastName: String&lt;br&gt;− firstName: String&lt;br&gt;− patronymic: String&lt;br&gt;− phone: String&lt;br&gt;− email: String&lt;br&gt;− salary: BigDecimal&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getSalary(): BigDecimal&lt;br&gt;+ setSalary(salary): void&lt;br&gt;+ toShortString(): String&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="990" y="640" width="350" height="304" />
+        </mxCell>
+        <mxCell id="EmployeeShort" value="&lt;b&gt;EmployeeShort&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− employeeId: long {readOnly}&lt;br&gt;− shortName: String&lt;br&gt;− phone: String&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getEmployeeId(): long&lt;br&gt;+ getShortName(): String&lt;br&gt;+ getPhone(): String&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1380" y="640" width="260" height="212" />
+        </mxCell>
+        <mxCell id="EmployeeValidation" value="&lt;b&gt;EmployeeValidation&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;u&gt;+ validateRequiredText(value, message): void&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ validatePhone(phone): void&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ normalizePhone(phone): String&lt;/u&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1055" y="1000" width="570" height="127" />
+        </mxCell>
+        <mxCell id="edge0" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.39285714285714285;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Main" target="EmployeeRepFile">
+          <mxGeometry as="geometry" relative="1">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" value="ссылка" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;exitX=1.0;exitY=0.2;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5645161290322581;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeRepFile" target="EmployeeSerializer">
+          <mxGeometry as="geometry" relative="1">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.2972972972972973;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeJsonSerializer" target="EmployeeSerializer">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="295" y="760" />
+              <mxPoint x="650" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.7297297297297297;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeYamlSerializer" target="EmployeeSerializer">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="715" y="800" />
+              <mxPoint x="810" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;exitX=0.8571428571428571;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeRepFile" target="EmployeeMapper">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="420" y="295" />
+              <mxPoint x="1320" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;exitX=0.24166666666666667;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeMapper" target="Employee">
+          <mxGeometry as="geometry" relative="1">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;exitX=0.8166666666666667;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeMapper" target="EmployeeShort">
+          <mxGeometry as="geometry" relative="1">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.19298245614035087;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Employee" target="EmployeeValidation">
+          <mxGeometry as="geometry" relative="1">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=12;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.7982456140350878;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeShort" target="EmployeeValidation">
+          <mxGeometry as="geometry" relative="1">
+            </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
