@@ -1,13 +1,16 @@
 import database.DatabaseConnectionManager;
+
 import model.Employee;
 import model.EmployeeShort;
+
 import repository.EmployeeDbAdapter;
 import repository.EmployeeDbDecorator;
 import repository.EmployeeFileDecorator;
 import repository.EmployeeQuery;
 import repository.EmployeeRepDb;
-import repository.EmployeeRepository;
 import repository.EmployeeRepFile;
+import repository.EmployeeRepository;
+
 import serializer.EmployeeJsonSerializer;
 import serializer.EmployeeSerializer;
 import serializer.EmployeeYamlSerializer;
@@ -24,23 +27,36 @@ import java.util.Properties;
 import java.util.Scanner;
 
 public final class Main {
-    private Main() {
-    }
+    private Main() {}
 
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
-            String format = args.length == 0 ? read(scanner, "Хранение: 1 — JSON, 2 — YAML, 3 — БД: ")
-                    : (args[0].equals("--db") ? "3"
-                    : (args[0].endsWith(".yaml") || args[0].endsWith(".yml") ? "2" : "1"));
+            String format =
+                    args.length == 0
+                            ? read(scanner, "Хранение: 1 — JSON, 2 — YAML, 3 — БД: ")
+                            : (args[0].equals("--db")
+                                    ? "3"
+                                    : (args[0].endsWith(".yaml") || args[0].endsWith(".yml")
+                                            ? "2"
+                                            : "1"));
             EmployeeRepository repository;
             EmployeeRepFile fileRepository = null;
             if (format.equals("3")) {
                 repository = createDatabaseRepository();
-                System.out.println("Подключение к PostgreSQL установлено. Сотрудников: " + repository.getCount());
+                System.out.println(
+                        "Подключение к PostgreSQL установлено. Сотрудников: "
+                                + repository.getCount());
             } else if (format.equals("1") || format.equals("2")) {
                 boolean useYaml = format.equals("2");
-                Path file = Path.of(args.length == 0 ? "data/employees." + (useYaml ? "yaml" : "json") : args[0]);
-                EmployeeSerializer serializer = useYaml ? new EmployeeYamlSerializer(file) : new EmployeeJsonSerializer(file);
+                Path file =
+                        Path.of(
+                                args.length == 0
+                                        ? "data/employees." + (useYaml ? "yaml" : "json")
+                                        : args[0]);
+                EmployeeSerializer serializer =
+                        useYaml
+                                ? new EmployeeYamlSerializer(file)
+                                : new EmployeeJsonSerializer(file);
                 fileRepository = new EmployeeRepFile(serializer);
                 fileRepository.readAll();
                 repository = new EmployeeFileDecorator(fileRepository);
@@ -68,26 +84,34 @@ public final class Main {
             settings.load(reader);
         }
         DatabaseConnectionManager databaseManager = DatabaseConnectionManager.getInstance();
-        databaseManager.initialize(settings.getProperty("JDBC_URL"),
-                settings.getProperty("POSTGRES_USER"), settings.getProperty("POSTGRES_PASSWORD"));
+        databaseManager.initialize(
+                settings.getProperty("JDBC_URL"),
+                settings.getProperty("POSTGRES_USER"),
+                settings.getProperty("POSTGRES_PASSWORD"));
         return new EmployeeDbDecorator(new EmployeeDbAdapter(new EmployeeRepDb(databaseManager)));
     }
 
-    private static void runMenu(Scanner scanner, EmployeeRepository repository, EmployeeRepFile fileRepository) {
+    private static void runMenu(
+            Scanner scanner, EmployeeRepository repository, EmployeeRepFile fileRepository) {
         boolean changed = false;
         EmployeeQuery query = EmployeeQuery.all();
         try {
             while (true) {
                 if (fileRepository != null) {
-                    System.out.println("""
+                    System.out.println(
+                            """
 
                             1 — прочитать файл заново; 2 — сохранить в файл
                             """);
-                    System.out.println("Состояние: " + (changed ? "есть несохранённые изменения" : "изменений нет"));
+                    System.out.println(
+                            "Состояние: "
+                                    + (changed ? "есть несохранённые изменения" : "изменений нет"));
                 } else {
-                    System.out.println("\nИзменения сохраняются в БД сразу после выполнения команды.");
+                    System.out.println(
+                            "\nИзменения сохраняются в БД сразу после выполнения команды.");
                 }
-                System.out.println("""
+                System.out.println(
+                        """
                         5 — сортировка; 10 — фильтр; 11 — сбросить фильтр и сортировку
                         3 — найти по ID; 4 — страница краткого списка
                         6 — добавить; 7 — заменить по ID; 8 — удалить по ID
@@ -101,8 +125,12 @@ public final class Main {
                 try {
                     switch (choice) {
                         case "1" -> {
-                            if (changed && !read(scanner, "Отменить изменения и перечитать файл? да/нет: ")
-                                    .equalsIgnoreCase("да")) {
+                            if (changed
+                                    && !read(
+                                                    scanner,
+                                                    "Отменить изменения и перечитать файл? да/нет:"
+                                                            + " ")
+                                            .equalsIgnoreCase("да")) {
                                 continue;
                             }
                             fileRepository.readAll();
@@ -114,8 +142,12 @@ public final class Main {
                             changed = false;
                             System.out.println("Список сохранён.");
                         }
-                        case "3" -> System.out.println(repository.getById(readId(scanner))
-                                .map(Employee::toString).orElse("Сотрудник не найден."));
+                        case "3" ->
+                                System.out.println(
+                                        repository
+                                                .getById(readId(scanner))
+                                                .map(Employee::toString)
+                                                .orElse("Сотрудник не найден."));
                         case "4" -> {
                             int page = Integer.parseInt(read(scanner, "Номер страницы (с 1): "));
                             int size = Integer.parseInt(read(scanner, "Размер страницы: "));
@@ -124,26 +156,37 @@ public final class Main {
                                 System.out.println("Страница пуста.");
                             }
                             for (EmployeeShort employee : employees) {
-                                System.out.println("ID " + employee.getEmployeeId() + ": " + employee);
+                                System.out.println(
+                                        "ID " + employee.getEmployeeId() + ": " + employee);
                             }
                         }
                         case "5" -> {
                             EmployeeQuery.Sort sort = readSort(scanner);
-                            query = new EmployeeQuery(query.lastName(), query.minSalary(), query.maxSalary(), sort);
+                            query =
+                                    new EmployeeQuery(
+                                            query.lastName(),
+                                            query.minSalary(),
+                                            query.maxSalary(),
+                                            sort);
                             setQuery(repository, query);
-                            System.out.println("Сортировка установлена. Для просмотра выберите команду 4.");
+                            System.out.println(
+                                    "Сортировка установлена. Для просмотра выберите команду 4.");
                         }
                         case "6" -> {
-                            System.out.println("Добавлен сотрудник: " + repository.add(readData(scanner)));
+                            System.out.println(
+                                    "Добавлен сотрудник: " + repository.add(readData(scanner)));
                             changed = fileRepository != null;
                         }
                         case "7" -> {
                             long id = readId(scanner);
                             if (repository.getById(id).isEmpty()) {
-                                throw new NoSuchElementException("Сотрудник с ID " + id + " не найден.");
+                                throw new NoSuchElementException(
+                                        "Сотрудник с ID " + id + " не найден.");
                             }
                             System.out.println("Введите все новые данные. ID останется прежним.");
-                            System.out.println("Обновлён сотрудник: " + repository.replaceById(id, readData(scanner)));
+                            System.out.println(
+                                    "Обновлён сотрудник: "
+                                            + repository.replaceById(id, readData(scanner)));
                             changed = fileRepository != null;
                         }
                         case "8" -> {
@@ -154,32 +197,46 @@ public final class Main {
                         case "9" -> System.out.println("Количество: " + repository.getCount());
                         case "10" -> {
                             String lastName = read(scanner, "Часть фамилии (пусто — любая): ");
-                            String minimum = read(scanner, "Минимальный оклад (пусто — без ограничения): ");
-                            String maximum = read(scanner, "Максимальный оклад (пусто — без ограничения): ");
-                            query = new EmployeeQuery(lastName,
-                                    minimum.isEmpty() ? null : new BigDecimal(minimum),
-                                    maximum.isEmpty() ? null : new BigDecimal(maximum),
-                                    query.sort());
+                            String minimum =
+                                    read(scanner, "Минимальный оклад (пусто — без ограничения): ");
+                            String maximum =
+                                    read(scanner, "Максимальный оклад (пусто — без ограничения): ");
+                            query =
+                                    new EmployeeQuery(
+                                            lastName,
+                                            minimum.isEmpty() ? null : new BigDecimal(minimum),
+                                            maximum.isEmpty() ? null : new BigDecimal(maximum),
+                                            query.sort());
                             setQuery(repository, query);
-                            System.out.println("Фильтр установлен. Найдено сотрудников: " + repository.getCount());
+                            System.out.println(
+                                    "Фильтр установлен. Найдено сотрудников: "
+                                            + repository.getCount());
                         }
                         case "11" -> {
                             query = EmployeeQuery.all();
                             setQuery(repository, query);
-                            System.out.println("Фильтр сброшен, сортировка — по ID по возрастанию.");
+                            System.out.println(
+                                    "Фильтр сброшен, сортировка — по ID по возрастанию.");
                         }
                         case "0" -> {
-                            if (changed && read(scanner, "Сохранить изменения перед выходом? да/нет: ")
-                                    .equalsIgnoreCase("да")) {
+                            if (changed
+                                    && read(scanner, "Сохранить изменения перед выходом? да/нет: ")
+                                            .equalsIgnoreCase("да")) {
                                 fileRepository.writeAll();
                                 changed = false;
                             }
-                            System.out.println(changed ? "Выход без сохранения изменений." : "Работа завершена.");
+                            System.out.println(
+                                    changed
+                                            ? "Выход без сохранения изменений."
+                                            : "Работа завершена.");
                             return;
                         }
                         default -> System.out.println("Выберите команду из меню.");
                     }
-                } catch (IOException | IllegalArgumentException | NoSuchElementException | IllegalStateException exception) {
+                } catch (IOException
+                        | IllegalArgumentException
+                        | NoSuchElementException
+                        | IllegalStateException exception) {
                     System.out.println("Ошибка: " + exception.getMessage());
                 }
             }
@@ -199,7 +256,8 @@ public final class Main {
     }
 
     private static EmployeeQuery.Sort readSort(Scanner scanner) {
-        System.out.println("""
+        System.out.println(
+                """
                 1 — ID по возрастанию; 2 — ID по убыванию
                 3 — фамилия по возрастанию; 4 — фамилия по убыванию
                 5 — оклад по возрастанию; 6 — оклад по убыванию
@@ -222,8 +280,13 @@ public final class Main {
         String phone = read(scanner, "Телефон: ");
         String email = read(scanner, "Email: ");
         String salary = read(scanner, "Оклад (например, 50000.00; можно пропустить): ");
-        return new Employee(lastName, firstName, patronymic.isEmpty() ? null : patronymic,
-                phone, email, salary.isEmpty() ? null : new BigDecimal(salary));
+        return new Employee(
+                lastName,
+                firstName,
+                patronymic.isEmpty() ? null : patronymic,
+                phone,
+                email,
+                salary.isEmpty() ? null : new BigDecimal(salary));
     }
 
     private static long readId(Scanner scanner) {

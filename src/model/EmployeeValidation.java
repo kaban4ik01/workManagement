@@ -1,8 +1,7 @@
 package model;
 
 public final class EmployeeValidation {
-    private EmployeeValidation() {
-    }
+    private EmployeeValidation() {}
 
     public static void validateRequiredText(String value, String errorMessage) {
         if (value == null || value.isBlank()) {
@@ -16,8 +15,9 @@ public final class EmployeeValidation {
 
     public static String normalizePhone(String phone) {
         if (phone == null || !phone.matches("(?U)[+0-9\\s()-]+")) {
-            throw new IllegalArgumentException("Телефон обязателен и может содержать только цифры, "
-                    + "+ в начале, пробелы, скобки и дефисы.");
+            throw new IllegalArgumentException(
+                    "Телефон обязателен и может содержать только цифры, "
+                            + "+ в начале, пробелы, скобки и дефисы.");
         }
         String number = phone.replaceAll("(?U)[\\s()-]", "");
         if (number.matches("[0-9]{10}")) {
@@ -29,7 +29,8 @@ public final class EmployeeValidation {
         if (number.matches("\\+7[0-9]{10}")) {
             return number;
         }
-        throw new IllegalArgumentException("Введите российский номер: 10 цифр без кода страны "
-                + "или 11 цифр с начальной 7/8; допускается +7.");
+        throw new IllegalArgumentException(
+                "Введите российский номер: 10 цифр без кода страны "
+                        + "или 11 цифр с начальной 7/8; допускается +7.");
     }
 }

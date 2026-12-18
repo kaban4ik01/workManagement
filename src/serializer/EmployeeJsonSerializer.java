@@ -6,6 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.google.gson.Strictness;
+
 import model.Employee;
 
 import java.io.IOException;
@@ -21,8 +22,12 @@ import java.util.Objects;
 
 public final class EmployeeJsonSerializer implements EmployeeSerializer {
     private final Path file;
-    private final Gson gson = new GsonBuilder().setStrictness(Strictness.STRICT)
-            .setPrettyPrinting().serializeNulls().create();
+    private final Gson gson =
+            new GsonBuilder()
+                    .setStrictness(Strictness.STRICT)
+                    .setPrettyPrinting()
+                    .serializeNulls()
+                    .create();
 
     public EmployeeJsonSerializer(Path file) {
         this.file = Objects.requireNonNull(file, "Путь к JSON-файлу обязателен.").toAbsolutePath();
@@ -43,18 +48,21 @@ public final class EmployeeJsonSerializer implements EmployeeSerializer {
             for (JsonElement element : root.getAsJsonArray()) {
                 position++;
                 if (!element.isJsonObject()) {
-                    throw new IllegalArgumentException("Запись №" + position + " должна быть объектом.");
+                    throw new IllegalArgumentException(
+                            "Запись №" + position + " должна быть объектом.");
                 }
                 Employee employee;
                 try {
                     employee = new Employee(element.getAsJsonObject());
                 } catch (IllegalArgumentException exception) {
-                    throw new IllegalArgumentException("Запись №" + position + ": " + exception.getMessage(), exception);
+                    throw new IllegalArgumentException(
+                            "Запись №" + position + ": " + exception.getMessage(), exception);
                 }
                 loaded.add(employee);
             }
         } catch (JsonParseException | IllegalArgumentException exception) {
-            throw new IOException("Не удалось прочитать " + file + ": " + exception.getMessage(), exception);
+            throw new IOException(
+                    "Не удалось прочитать " + file + ": " + exception.getMessage(), exception);
         }
         return loaded;
     }
@@ -71,7 +79,11 @@ public final class EmployeeJsonSerializer implements EmployeeSerializer {
                 }
                 gson.toJson(array, writer);
             }
-            Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            Files.move(
+                    temporary,
+                    file,
+                    StandardCopyOption.REPLACE_EXISTING,
+                    StandardCopyOption.ATOMIC_MOVE);
         } finally {
             Files.deleteIfExists(temporary);
         }

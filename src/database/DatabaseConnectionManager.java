@@ -12,8 +12,7 @@ public final class DatabaseConnectionManager {
     private String password;
     private boolean initialized;
 
-    private DatabaseConnectionManager() {
-    }
+    private DatabaseConnectionManager() {}
 
     public static DatabaseConnectionManager getInstance() {
         return INSTANCE;
@@ -23,8 +22,12 @@ public final class DatabaseConnectionManager {
         if (initialized) {
             return;
         }
-        if (url == null || url.isBlank() || user == null || user.isBlank()
-                || password == null || password.isBlank()) {
+        if (url == null
+                || url.isBlank()
+                || user == null
+                || user.isBlank()
+                || password == null
+                || password.isBlank()) {
             throw new IllegalArgumentException("Укажите адрес БД, пользователя и пароль в .env.");
         }
         this.url = url;
@@ -35,7 +38,8 @@ public final class DatabaseConnectionManager {
 
     public synchronized Connection getConnection() throws SQLException {
         if (!initialized) {
-            throw new IllegalStateException("Сначала настройте подключение к БД через initialize().");
+            throw new IllegalStateException(
+                    "Сначала настройте подключение к БД через initialize().");
         }
         return DriverManager.getConnection(url, user, password);
     }

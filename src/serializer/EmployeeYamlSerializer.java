@@ -1,6 +1,7 @@
 package serializer;
 
 import model.Employee;
+
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
@@ -47,20 +48,29 @@ public final class EmployeeYamlSerializer implements EmployeeSerializer {
             for (Object row : rows) {
                 position++;
                 if (!(row instanceof Map<?, ?> fields)) {
-                    throw new IllegalArgumentException("Запись №" + position + " должна содержать поля сотрудника.");
+                    throw new IllegalArgumentException(
+                            "Запись №" + position + " должна содержать поля сотрудника.");
                 }
                 Employee employee;
                 try {
-                    employee = new Employee(readId(fields), readText(fields, "lastName"),
-                            readText(fields, "firstName"), readText(fields, "patronymic"),
-                            readText(fields, "phone"), readText(fields, "email"), readSalary(fields));
+                    employee =
+                            new Employee(
+                                    readId(fields),
+                                    readText(fields, "lastName"),
+                                    readText(fields, "firstName"),
+                                    readText(fields, "patronymic"),
+                                    readText(fields, "phone"),
+                                    readText(fields, "email"),
+                                    readSalary(fields));
                 } catch (IllegalArgumentException exception) {
-                    throw new IllegalArgumentException("Запись №" + position + ": " + exception.getMessage(), exception);
+                    throw new IllegalArgumentException(
+                            "Запись №" + position + ": " + exception.getMessage(), exception);
                 }
                 loaded.add(employee);
             }
         } catch (YAMLException | IllegalArgumentException exception) {
-            throw new IOException("Не удалось прочитать " + file + ": " + exception.getMessage(), exception);
+            throw new IOException(
+                    "Не удалось прочитать " + file + ": " + exception.getMessage(), exception);
         }
         return loaded;
     }
@@ -76,7 +86,9 @@ public final class EmployeeYamlSerializer implements EmployeeSerializer {
             fields.put("patronymic", employee.getPatronymic());
             fields.put("phone", employee.getPhone());
             fields.put("email", employee.getEmail());
-            fields.put("salary", employee.getSalary() == null ? null : employee.getSalary().toPlainString());
+            fields.put(
+                    "salary",
+                    employee.getSalary() == null ? null : employee.getSalary().toPlainString());
             rows.add(fields);
         }
         DumperOptions options = new DumperOptions();
@@ -88,7 +100,11 @@ public final class EmployeeYamlSerializer implements EmployeeSerializer {
             try (Writer writer = Files.newBufferedWriter(temporary, StandardCharsets.UTF_8)) {
                 yaml.dump(rows, writer);
             }
-            Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            Files.move(
+                    temporary,
+                    file,
+                    StandardCopyOption.REPLACE_EXISTING,
+                    StandardCopyOption.ATOMIC_MOVE);
         } finally {
             Files.deleteIfExists(temporary);
         }
@@ -96,8 +112,11 @@ public final class EmployeeYamlSerializer implements EmployeeSerializer {
 
     private static long readId(Map<?, ?> fields) {
         Object value = fields.get("employeeId");
-        if (!(value instanceof Byte || value instanceof Short || value instanceof Integer
-                || value instanceof Long || value instanceof BigInteger)) {
+        if (!(value instanceof Byte
+                || value instanceof Short
+                || value instanceof Integer
+                || value instanceof Long
+                || value instanceof BigInteger)) {
             throw new IllegalArgumentException("employeeId должен быть целым числом.");
         }
         try {
@@ -123,14 +142,20 @@ public final class EmployeeYamlSerializer implements EmployeeSerializer {
         if (value == null) {
             return null;
         }
-        if (!(value instanceof String || value instanceof Byte || value instanceof Short
-                || value instanceof Integer || value instanceof Long || value instanceof BigInteger)) {
-            throw new IllegalArgumentException("Оклад с копейками задайте в кавычках, например: salary: '50000.00'.");
+        if (!(value instanceof String
+                || value instanceof Byte
+                || value instanceof Short
+                || value instanceof Integer
+                || value instanceof Long
+                || value instanceof BigInteger)) {
+            throw new IllegalArgumentException(
+                    "Оклад с копейками задайте в кавычках, например: salary: '50000.00'.");
         }
         try {
             return new BigDecimal(value.toString());
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("Оклад должен быть числом с точкой в качестве разделителя.", exception);
+            throw new IllegalArgumentException(
+                    "Оклад должен быть числом с точкой в качестве разделителя.", exception);
         }
     }
 }

@@ -1,7 +1,9 @@
 package repository;
 
 import database.DatabaseConnectionManager;
+
 import mapper.EmployeeMapper;
+
 import model.Employee;
 import model.EmployeeShort;
 
@@ -19,15 +21,17 @@ public final class EmployeeRepDb {
     private final DatabaseConnectionManager databaseManager;
 
     public EmployeeRepDb(DatabaseConnectionManager databaseManager) {
-        this.databaseManager = Objects.requireNonNull(databaseManager, "Менеджер подключения обязателен.");
+        this.databaseManager =
+                Objects.requireNonNull(databaseManager, "Менеджер подключения обязателен.");
     }
 
     public Optional<Employee> getById(long employeeId) throws SQLException {
         Employee.validateEmployeeId(employeeId);
-        String sql = "SELECT employee_id, last_name, first_name, patronymic, phone, email, salary "
-                + "FROM employees WHERE employee_id = ?";
+        String sql =
+                "SELECT employee_id, last_name, first_name, patronymic, phone, email, salary "
+                        + "FROM employees WHERE employee_id = ?";
         try (Connection connection = getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, employeeId);
             try (ResultSet rows = statement.executeQuery()) {
                 return rows.next() ? Optional.of(readEmployee(rows)) : Optional.empty();
@@ -39,15 +43,22 @@ public final class EmployeeRepDb {
         return getKNShortList(k, n, EmployeeQuery.all());
     }
 
-    public List<EmployeeShort> getKNShortList(int k, int n, EmployeeQuery query) throws SQLException {
+    public List<EmployeeShort> getKNShortList(int k, int n, EmployeeQuery query)
+            throws SQLException {
         if (k < 1 || n < 1) {
-            throw new IllegalArgumentException("Номер страницы и размер страницы должны быть больше нуля.");
+            throw new IllegalArgumentException(
+                    "Номер страницы и размер страницы должны быть больше нуля.");
         }
         Objects.requireNonNull(query, "Параметры выборки обязательны.");
-        String sql = "SELECT employee_id, last_name, first_name, patronymic, phone, email, salary "
-                + "FROM employees" + filterSql(query) + " ORDER BY " + sortSql(query.sort()) + " LIMIT ? OFFSET ?";
+        String sql =
+                "SELECT employee_id, last_name, first_name, patronymic, phone, email, salary "
+                        + "FROM employees"
+                        + filterSql(query)
+                        + " ORDER BY "
+                        + sortSql(query.sort())
+                        + " LIMIT ? OFFSET ?";
         try (Connection connection = getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             int parameter = bindFilter(statement, query);
             statement.setInt(parameter, n);
             statement.setLong(parameter + 1, (long) (k - 1) * n);
@@ -63,10 +74,11 @@ public final class EmployeeRepDb {
 
     public Employee add(Employee employee) throws SQLException {
         Objects.requireNonNull(employee, "Сотрудник обязателен.");
-        String sql = "INSERT INTO employees (last_name, first_name, patronymic, phone, email, salary) "
-                + "VALUES (?, ?, ?, ?, ?, ?) RETURNING employee_id";
+        String sql =
+                "INSERT INTO employees (last_name, first_name, patronymic, phone, email, salary) "
+                        + "VALUES (?, ?, ?, ?, ?, ?) RETURNING employee_id";
         try (Connection connection = getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             bindEmployee(statement, employee);
             try (ResultSet rows = statement.executeQuery()) {
                 if (!rows.next()) {
@@ -80,10 +92,11 @@ public final class EmployeeRepDb {
     public Employee replaceById(long employeeId, Employee employee) throws SQLException {
         Employee.validateEmployeeId(employeeId);
         Objects.requireNonNull(employee, "Сотрудник обязателен.");
-        String sql = "UPDATE employees SET last_name = ?, first_name = ?, patronymic = ?, "
-                + "phone = ?, email = ?, salary = ? WHERE employee_id = ?";
+        String sql =
+                "UPDATE employees SET last_name = ?, first_name = ?, patronymic = ?, "
+                        + "phone = ?, email = ?, salary = ? WHERE employee_id = ?";
         try (Connection connection = getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             bindEmployee(statement, employee);
             statement.setLong(7, employeeId);
             if (statement.executeUpdate() == 0) {
@@ -97,7 +110,7 @@ public final class EmployeeRepDb {
         Employee.validateEmployeeId(employeeId);
         String sql = "DELETE FROM employees WHERE employee_id = ?";
         try (Connection connection = getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, employeeId);
             if (statement.executeUpdate() == 0) {
                 throw notFound(employeeId);
@@ -113,7 +126,7 @@ public final class EmployeeRepDb {
         Objects.requireNonNull(query, "Параметры выборки обязательны.");
         String sql = "SELECT COUNT(*) FROM employees" + filterSql(query);
         try (Connection connection = getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             bindFilter(statement, query);
             try (ResultSet rows = statement.executeQuery()) {
                 rows.next();
@@ -136,7 +149,8 @@ public final class EmployeeRepDb {
         return sql.toString();
     }
 
-    private static int bindFilter(PreparedStatement statement, EmployeeQuery query) throws SQLException {
+    private static int bindFilter(PreparedStatement statement, EmployeeQuery query)
+            throws SQLException {
         int parameter = 1;
         if (!query.lastName().isEmpty()) {
             String name = query.lastName().replace("!", "!!").replace("%", "!%").replace("_", "!_");
@@ -167,12 +181,18 @@ public final class EmployeeRepDb {
     }
 
     private static Employee readEmployee(ResultSet rows) throws SQLException {
-        return new Employee(rows.getLong("employee_id"), rows.getString("last_name"),
-                rows.getString("first_name"), rows.getString("patronymic"), rows.getString("phone"),
-                rows.getString("email"), rows.getBigDecimal("salary"));
+        return new Employee(
+                rows.getLong("employee_id"),
+                rows.getString("last_name"),
+                rows.getString("first_name"),
+                rows.getString("patronymic"),
+                rows.getString("phone"),
+                rows.getString("email"),
+                rows.getBigDecimal("salary"));
     }
 
-    private static void bindEmployee(PreparedStatement statement, Employee employee) throws SQLException {
+    private static void bindEmployee(PreparedStatement statement, Employee employee)
+            throws SQLException {
         statement.setString(1, employee.getLastName());
         statement.setString(2, employee.getFirstName());
         statement.setString(3, employee.getPatronymic());

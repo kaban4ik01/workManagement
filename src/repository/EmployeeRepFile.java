@@ -1,8 +1,10 @@
 package repository;
 
 import mapper.EmployeeMapper;
+
 import model.Employee;
 import model.EmployeeShort;
+
 import serializer.EmployeeSerializer;
 
 import java.io.IOException;
@@ -46,23 +48,31 @@ public final class EmployeeRepFile implements EmployeeRepository {
     @Override
     public Optional<Employee> getById(long employeeId) {
         Employee.validateEmployeeId(employeeId);
-        return employees.stream().filter(employee -> employee.getEmployeeId() == employeeId)
-                .findFirst().map(EmployeeMapper::copy);
+        return employees.stream()
+                .filter(employee -> employee.getEmployeeId() == employeeId)
+                .findFirst()
+                .map(EmployeeMapper::copy);
     }
 
     @Override
     public List<EmployeeShort> getKNShortList(int k, int n) {
         if (k < 1 || n < 1) {
-            throw new IllegalArgumentException("Номер страницы и размер страницы должны быть больше нуля.");
+            throw new IllegalArgumentException(
+                    "Номер страницы и размер страницы должны быть больше нуля.");
         }
-        return employees.stream().skip((long) (k - 1) * n).limit(n)
-                .map(EmployeeMapper::toShort).toList();
+        return employees.stream()
+                .skip((long) (k - 1) * n)
+                .limit(n)
+                .map(EmployeeMapper::toShort)
+                .toList();
     }
 
     public void sortBySalary(boolean ascending) {
-        Comparator<BigDecimal> salaryOrder = ascending ? Comparator.naturalOrder() : Comparator.reverseOrder();
-        employees.sort(Comparator.comparing(Employee::getSalary, Comparator.nullsLast(salaryOrder))
-                .thenComparingLong(Employee::getEmployeeId));
+        Comparator<BigDecimal> salaryOrder =
+                ascending ? Comparator.naturalOrder() : Comparator.reverseOrder();
+        employees.sort(
+                Comparator.comparing(Employee::getSalary, Comparator.nullsLast(salaryOrder))
+                        .thenComparingLong(Employee::getEmployeeId));
     }
 
     @Override
@@ -72,7 +82,8 @@ public final class EmployeeRepFile implements EmployeeRepository {
         try {
             nextId = Math.addExact(maximum, 1);
         } catch (ArithmeticException exception) {
-            throw new IllegalStateException("Невозможно назначить новый ID: исчерпан диапазон long.", exception);
+            throw new IllegalStateException(
+                    "Невозможно назначить новый ID: исчерпан диапазон long.", exception);
         }
         Employee stored = EmployeeMapper.copyWithId(employee, nextId);
         employees.add(stored);
