@@ -1,3 +1,4 @@
+import database.DatabaseConnectionManager;
 import model.Employee;
 import model.EmployeeShort;
 import repository.EmployeeRepDb;
@@ -153,8 +154,10 @@ public final class Main {
             try (Reader reader = Files.newBufferedReader(Path.of(".env"), StandardCharsets.UTF_8)) {
                 settings.load(reader);
             }
-            repository = new EmployeeRepDb(settings.getProperty("JDBC_URL"),
+            DatabaseConnectionManager databaseManager = DatabaseConnectionManager.getInstance();
+            databaseManager.initialize(settings.getProperty("JDBC_URL"),
                     settings.getProperty("POSTGRES_USER"), settings.getProperty("POSTGRES_PASSWORD"));
+            repository = new EmployeeRepDb(databaseManager);
             System.out.println("Подключение к PostgreSQL установлено. Сотрудников: " + repository.getCount());
         } catch (IOException exception) {
             System.out.println("Не удалось прочитать .env. Укажите настройки по образцу .env.example.");

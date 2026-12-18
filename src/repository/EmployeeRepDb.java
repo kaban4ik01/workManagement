@@ -1,11 +1,11 @@
 package repository;
 
+import database.DatabaseConnectionManager;
 import mapper.EmployeeMapper;
 import model.Employee;
 import model.EmployeeShort;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -16,18 +16,10 @@ import java.util.Objects;
 import java.util.Optional;
 
 public final class EmployeeRepDb {
-    private final String url;
-    private final String user;
-    private final String password;
+    private final DatabaseConnectionManager databaseManager;
 
-    public EmployeeRepDb(String url, String user, String password) {
-        if (url == null || url.isBlank() || user == null || user.isBlank()
-                || password == null || password.isBlank()) {
-            throw new IllegalArgumentException("Укажите адрес БД, пользователя и пароль в .env.");
-        }
-        this.url = url;
-        this.user = user;
-        this.password = password;
+    public EmployeeRepDb(DatabaseConnectionManager databaseManager) {
+        this.databaseManager = Objects.requireNonNull(databaseManager, "Менеджер подключения обязателен.");
     }
 
     public Optional<Employee> getById(long employeeId) throws SQLException {
@@ -117,7 +109,7 @@ public final class EmployeeRepDb {
     }
 
     private Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(url, user, password);
+        return databaseManager.getConnection();
     }
 
     private static Employee readEmployee(ResultSet rows) throws SQLException {
