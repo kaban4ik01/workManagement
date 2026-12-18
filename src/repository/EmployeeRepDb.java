@@ -36,15 +36,21 @@ public final class EmployeeRepDb {
     }
 
     public List<EmployeeShort> getKNShortList(int k, int n) throws SQLException {
+        return getKNShortList(k, n, EmployeeQuery.all());
+    }
+
+    public List<EmployeeShort> getKNShortList(int k, int n, EmployeeQuery query) throws SQLException {
         if (k < 1 || n < 1) {
             throw new IllegalArgumentException("Номер страницы и размер страницы должны быть больше нуля.");
         }
+        Objects.requireNonNull(query, "Параметры выборки обязательны.");
         String sql = "SELECT employee_id, last_name, first_name, patronymic, phone, email, salary "
-                + "FROM employees ORDER BY employee_id LIMIT ? OFFSET ?";
+                + "FROM employees" + filterSql(query) + " ORDER BY " + sortSql(query.sort()) + " LIMIT ? OFFSET ?";
         try (Connection connection = getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, n);
-            statement.setLong(2, (long) (k - 1) * n);
+            int parameter = bindFilter(statement, query);
+            statement.setInt(parameter, n);
+            statement.setLong(parameter + 1, (long) (k - 1) * n);
             try (ResultSet rows = statement.executeQuery()) {
                 List<EmployeeShort> employees = new ArrayList<>();
                 while (rows.next()) {
@@ -100,12 +106,60 @@ public final class EmployeeRepDb {
     }
 
     public long getCount() throws SQLException {
+        return getCount(EmployeeQuery.all());
+    }
+
+    public long getCount(EmployeeQuery query) throws SQLException {
+        Objects.requireNonNull(query, "Параметры выборки обязательны.");
+        String sql = "SELECT COUNT(*) FROM employees" + filterSql(query);
         try (Connection connection = getConnection();
-             PreparedStatement statement = connection.prepareStatement("SELECT COUNT(*) FROM employees");
-             ResultSet rows = statement.executeQuery()) {
-            rows.next();
-            return rows.getLong(1);
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            bindFilter(statement, query);
+            try (ResultSet rows = statement.executeQuery()) {
+                rows.next();
+                return rows.getLong(1);
+            }
         }
+    }
+
+    private static String filterSql(EmployeeQuery query) {
+        StringBuilder sql = new StringBuilder(" WHERE TRUE");
+        if (!query.lastName().isEmpty()) {
+            sql.append(" AND last_name ILIKE ? ESCAPE '!'");
+        }
+        if (query.minSalary() != null) {
+            sql.append(" AND salary >= ?");
+        }
+        if (query.maxSalary() != null) {
+            sql.append(" AND salary <= ?");
+        }
+        return sql.toString();
+    }
+
+    private static int bindFilter(PreparedStatement statement, EmployeeQuery query) throws SQLException {
+        int parameter = 1;
+        if (!query.lastName().isEmpty()) {
+            String name = query.lastName().replace("!", "!!").replace("%", "!%").replace("_", "!_");
+            statement.setString(parameter++, "%" + name + "%");
+        }
+        if (query.minSalary() != null) {
+            statement.setBigDecimal(parameter++, query.minSalary());
+        }
+        if (query.maxSalary() != null) {
+            statement.setBigDecimal(parameter++, query.maxSalary());
+        }
+        return parameter;
+    }
+
+    private static String sortSql(EmployeeQuery.Sort sort) {
+        return switch (sort) {
+            case ID_ASC -> "employee_id ASC";
+            case ID_DESC -> "employee_id DESC";
+            case LAST_NAME_ASC -> "last_name ASC, employee_id ASC";
+            case LAST_NAME_DESC -> "last_name DESC, employee_id ASC";
+            case SALARY_ASC -> "salary ASC NULLS LAST, employee_id ASC";
+            case SALARY_DESC -> "salary DESC NULLS LAST, employee_id ASC";
+        };
     }
 
     private Connection getConnection() throws SQLException {

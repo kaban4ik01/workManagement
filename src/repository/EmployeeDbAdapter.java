@@ -26,8 +26,12 @@ public final class EmployeeDbAdapter implements EmployeeRepository {
 
     @Override
     public List<EmployeeShort> getKNShortList(int k, int n) {
+        return getKNShortList(k, n, EmployeeQuery.all());
+    }
+
+    public List<EmployeeShort> getKNShortList(int k, int n, EmployeeQuery query) {
         try {
-            return repository.getKNShortList(k, n);
+            return repository.getKNShortList(k, n, query);
         } catch (SQLException exception) {
             throw new IllegalStateException("Ошибка чтения страницы сотрудников из БД.", exception);
         }
@@ -62,8 +66,12 @@ public final class EmployeeDbAdapter implements EmployeeRepository {
 
     @Override
     public long getCount() {
+        return getCount(EmployeeQuery.all());
+    }
+
+    public long getCount(EmployeeQuery query) {
         try {
-            return repository.getCount();
+            return repository.getCount(query);
         } catch (SQLException exception) {
             throw new IllegalStateException("Ошибка подсчёта сотрудников в БД.", exception);
         }

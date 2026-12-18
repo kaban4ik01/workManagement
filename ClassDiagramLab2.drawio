@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" type="device">
   <diagram name="Классы">
-    <mxGraphModel grid="1" gridSize="10" page="0" pageWidth="1850" pageHeight="1730">
+    <mxGraphModel grid="1" gridSize="10" page="0" pageWidth="1850" pageHeight="2100">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -14,8 +14,11 @@
         <mxCell id="EmployeeRepFile" value="&lt;b&gt;EmployeeRepFile&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− serializer: EmployeeSerializer&lt;br&gt;− employees: List&amp;lt;Employee&amp;gt;&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeRepFile(serializer)&lt;br&gt;+ readAll(): void&lt;br&gt;+ writeAll(): void&lt;br&gt;+ sortBySalary(ascending): void&lt;br&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;br&gt;+ getCount(): long&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="100" y="480" width="540" height="350" />
         </mxCell>
-        <mxCell id="EmployeeDbAdapter" value="&lt;b&gt;EmployeeDbAdapter&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: EmployeeRepDb&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeDbAdapter(repository)&lt;br&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;br&gt;+ getCount(): long&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1200" y="480" width="580" height="258" />
+        <mxCell id="EmployeeDbDecorator" value="&lt;b&gt;EmployeeDbDecorator&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: EmployeeDbAdapter&lt;br&gt;− query: EmployeeQuery&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeDbDecorator(repository)&lt;br&gt;+ getQuery(): EmployeeQuery&lt;br&gt;+ setQuery(query): void&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ getCount(query): long&lt;br&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;br&gt;+ getCount(): long&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1200" y="480" width="580" height="373" />
+        </mxCell>
+        <mxCell id="EmployeeDbAdapter" value="&lt;b&gt;EmployeeDbAdapter&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: EmployeeRepDb&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeDbAdapter(repository)&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ getCount(query): long&lt;br&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;br&gt;+ getCount(): long&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1200" y="950" width="580" height="304" />
         </mxCell>
         <mxCell id="EmployeeSerializer" value="&lt;b&gt;«interface»&lt;br&gt;EmployeeSerializer&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ readAll(): List&amp;lt;Employee&amp;gt;&lt;br&gt;+ writeAll(employees): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="220" y="990" width="540" height="124" />
@@ -26,11 +29,14 @@
         <mxCell id="EmployeeYamlSerializer" value="&lt;b&gt;EmployeeYamlSerializer&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− file: Path&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeYamlSerializer(file)&lt;br&gt;+ readAll(): List&amp;lt;Employee&amp;gt;&lt;br&gt;+ writeAll(employees): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="620" y="1300" width="500" height="166" />
         </mxCell>
-        <mxCell id="EmployeeRepDb" value="&lt;b&gt;EmployeeRepDb&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− databaseManager: DatabaseConnectionManager&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeRepDb(databaseManager)&lt;br&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;br&gt;+ getCount(): long&lt;br&gt;− getConnection(): Connection&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1200" y="950" width="580" height="281" />
+        <mxCell id="EmployeeRepDb" value="&lt;b&gt;EmployeeRepDb&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− databaseManager: DatabaseConnectionManager&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeRepDb(databaseManager)&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ getCount(query): long&lt;br&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;br&gt;+ getCount(): long&lt;br&gt;− getConnection(): Connection&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1200" y="1300" width="580" height="327" />
+        </mxCell>
+        <mxCell id="EmployeeQuery" value="&lt;b&gt;«record»&lt;br&gt;EmployeeQuery&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− lastName: String&lt;br&gt;− minSalary: BigDecimal&lt;br&gt;− maxSalary: BigDecimal&lt;br&gt;− sort: Sort&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ EmployeeQuery(lastName, minSalary, maxSalary, sort)&lt;br&gt;&lt;u&gt;+ all(): EmployeeQuery&lt;/u&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="1600" width="800" height="232" />
         </mxCell>
         <mxCell id="DatabaseConnectionManager" value="&lt;b&gt;«singleton»&lt;br&gt;DatabaseConnectionManager&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;&lt;u&gt;− INSTANCE: DatabaseConnectionManager {readOnly}&lt;/u&gt;&lt;br&gt;− url: String&lt;br&gt;− user: String&lt;br&gt;− password: String&lt;br&gt;− initialized: boolean&lt;/div&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− DatabaseConnectionManager()&lt;br&gt;&lt;u&gt;+ getInstance(): DatabaseConnectionManager&lt;/u&gt;&lt;br&gt;+ initialize(url, user, password): void&lt;br&gt;+ getConnection(): Connection&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;spacing=10;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1150" y="1390" width="670" height="301" />
+          <mxGeometry as="geometry" x="1150" y="1740" width="670" height="301" />
         </mxCell>
         <mxCell id="edge0" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=open;dashed=1;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Main" target="EmployeeRepository">
           <mxGeometry as="geometry" relative="1" />
@@ -43,7 +49,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge2" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.75;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeDbAdapter" target="EmployeeRepository">
+        <mxCell id="edge2" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.75;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeDbDecorator" target="EmployeeRepository">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
               <mxPoint x="1490" y="450" />
@@ -51,13 +57,25 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge3" value="ссылка" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=open;exitX=0.37037037037037035;exitY=1.0;exitDx=0;exitDy=0;entryX=0.14814814814814814;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeRepFile" target="EmployeeSerializer">
+        <mxCell id="edge3" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;exitX=1.0;exitY=0.16447368421052633;exitDx=0;exitDy=0;entryX=0.8333333333333334;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeDbAdapter" target="EmployeeRepository">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1820" y="1000" />
+              <mxPoint x="1820" y="435" />
+              <mxPoint x="1100" y="435" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=open;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeDbDecorator" target="EmployeeDbAdapter">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="edge4" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=open;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeDbAdapter" target="EmployeeRepDb">
+        <mxCell id="edge5" value="ссылка" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=open;exitX=0.37037037037037035;exitY=1.0;exitDx=0;exitDy=0;entryX=0.14814814814814814;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeRepFile" target="EmployeeSerializer">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="edge5" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.2777777777777778;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeJsonSerializer" target="EmployeeSerializer">
+        <mxCell id="edge6" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=open;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeDbAdapter" target="EmployeeRepDb">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.2777777777777778;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeJsonSerializer" target="EmployeeSerializer">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
               <mxPoint x="280" y="1220" />
@@ -65,7 +83,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge6" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.7962962962962963;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeYamlSerializer" target="EmployeeSerializer">
+        <mxCell id="edge8" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=block;dashed=1;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.7962962962962963;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeYamlSerializer" target="EmployeeSerializer">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
               <mxPoint x="870" y="1220" />
@@ -73,7 +91,16 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge7" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=open;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5074626865671642;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeRepDb" target="DatabaseConnectionManager">
+        <mxCell id="edge9" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=open;exitX=0.0;exitY=0.7774798927613941;exitDx=0;exitDy=0;entryX=0.75;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeDbDecorator" target="EmployeeQuery">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1160" y="770" />
+              <mxPoint x="1160" y="1560" />
+              <mxPoint x="700" y="1560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge10" value="" style="edgeStyle=none;html=1;rounded=0;endFill=0;strokeColor=#333333;fontSize=13;labelBackgroundColor=#ffffff;endArrow=open;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5074626865671642;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="EmployeeRepDb" target="DatabaseConnectionManager">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
       </root>

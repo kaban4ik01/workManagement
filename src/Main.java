@@ -2,6 +2,8 @@ import database.DatabaseConnectionManager;
 import model.Employee;
 import model.EmployeeShort;
 import repository.EmployeeDbAdapter;
+import repository.EmployeeDbDecorator;
+import repository.EmployeeQuery;
 import repository.EmployeeRepDb;
 import repository.EmployeeRepository;
 import repository.EmployeeRepFile;
@@ -67,11 +69,12 @@ public final class Main {
         DatabaseConnectionManager databaseManager = DatabaseConnectionManager.getInstance();
         databaseManager.initialize(settings.getProperty("JDBC_URL"),
                 settings.getProperty("POSTGRES_USER"), settings.getProperty("POSTGRES_PASSWORD"));
-        return new EmployeeDbAdapter(new EmployeeRepDb(databaseManager));
+        return new EmployeeDbDecorator(new EmployeeDbAdapter(new EmployeeRepDb(databaseManager)));
     }
 
     private static void runMenu(Scanner scanner, EmployeeRepository repository, EmployeeRepFile fileRepository) {
         boolean changed = false;
+        EmployeeDbDecorator databaseDecorator = repository instanceof EmployeeDbDecorator decorator ? decorator : null;
         try {
             while (true) {
                 if (fileRepository != null) {
@@ -83,6 +86,7 @@ public final class Main {
                     System.out.println("Состояние: " + (changed ? "есть несохранённые изменения" : "изменений нет"));
                 } else {
                     System.out.println("\nИзменения сохраняются в БД сразу после выполнения команды.");
+                    System.out.println("5 — сортировка; 10 — фильтр; 11 — сбросить фильтр и сортировку");
                 }
                 System.out.println("""
                         3 — найти по ID; 4 — страница краткого списка
@@ -90,8 +94,12 @@ public final class Main {
                         9 — количество сотрудников; 0 — выход
                         """);
                 String choice = read(scanner, "Команда: ");
-                if (fileRepository == null && (choice.equals("1") || choice.equals("2") || choice.equals("5"))) {
+                if (fileRepository == null && (choice.equals("1") || choice.equals("2"))) {
                     System.out.println("Эта команда доступна только при работе с файлом.");
+                    continue;
+                }
+                if (databaseDecorator == null && (choice.equals("10") || choice.equals("11"))) {
+                    System.out.println("Эта команда доступна только при работе с БД.");
                     continue;
                 }
                 try {
@@ -124,15 +132,23 @@ public final class Main {
                             }
                         }
                         case "5" -> {
-                            String direction = read(scanner, "1 — по возрастанию, 2 — по убыванию: ");
-                            if (!direction.equals("1") && !direction.equals("2")) {
-                                throw new IllegalArgumentException("Выберите 1 или 2.");
-                            }
-                            fileRepository.sortBySalary(direction.equals("1"));
-                            changed = true;
-                            System.out.println("Список отсортирован. Без оклада — в конце.");
-                            for (EmployeeShort employee : repository.getKNShortList(1, Integer.MAX_VALUE)) {
-                                System.out.println(repository.getById(employee.getEmployeeId()).orElseThrow());
+                            if (fileRepository != null) {
+                                String direction = read(scanner, "1 — по возрастанию, 2 — по убыванию: ");
+                                if (!direction.equals("1") && !direction.equals("2")) {
+                                    throw new IllegalArgumentException("Выберите 1 или 2.");
+                                }
+                                fileRepository.sortBySalary(direction.equals("1"));
+                                changed = true;
+                                System.out.println("Список отсортирован. Без оклада — в конце.");
+                                for (EmployeeShort employee : repository.getKNShortList(1, Integer.MAX_VALUE)) {
+                                    System.out.println(repository.getById(employee.getEmployeeId()).orElseThrow());
+                                }
+                            } else {
+                                EmployeeQuery query = databaseDecorator.getQuery();
+                                EmployeeQuery.Sort sort = readSort(scanner);
+                                databaseDecorator.setQuery(new EmployeeQuery(query.lastName(), query.minSalary(),
+                                        query.maxSalary(), sort));
+                                System.out.println("Сортировка установлена. Для просмотра выберите команду 4.");
                             }
                         }
                         case "6" -> {
@@ -154,6 +170,21 @@ public final class Main {
                             System.out.println("Сотрудник удалён.");
                         }
                         case "9" -> System.out.println("Количество: " + repository.getCount());
+                        case "10" -> {
+                            String lastName = read(scanner, "Часть фамилии (пусто — любая): ");
+                            String minimum = read(scanner, "Минимальный оклад (пусто — без ограничения): ");
+                            String maximum = read(scanner, "Максимальный оклад (пусто — без ограничения): ");
+                            EmployeeQuery query = new EmployeeQuery(lastName,
+                                    minimum.isEmpty() ? null : new BigDecimal(minimum),
+                                    maximum.isEmpty() ? null : new BigDecimal(maximum),
+                                    databaseDecorator.getQuery().sort());
+                            databaseDecorator.setQuery(query);
+                            System.out.println("Фильтр установлен. Найдено сотрудников: " + repository.getCount());
+                        }
+                        case "11" -> {
+                            databaseDecorator.setQuery(EmployeeQuery.all());
+                            System.out.println("Фильтр сброшен, сортировка — по ID по возрастанию.");
+                        }
                         case "0" -> {
                             if (changed && read(scanner, "Сохранить изменения перед выходом? да/нет: ")
                                     .equalsIgnoreCase("да")) {
@@ -163,7 +194,7 @@ public final class Main {
                             System.out.println(changed ? "Выход без сохранения изменений." : "Работа завершена.");
                             return;
                         }
-                        default -> System.out.println("Введите номер команды от 0 до 9.");
+                        default -> System.out.println("Выберите команду из меню.");
                     }
                 } catch (IOException | IllegalArgumentException | NoSuchElementException | IllegalStateException exception) {
                     System.out.println("Ошибка: " + exception.getMessage());
@@ -172,6 +203,23 @@ public final class Main {
         } catch (NoSuchElementException exception) {
             System.out.println("Ввод завершён." + (changed ? " Изменения не сохранены." : ""));
         }
+    }
+
+    private static EmployeeQuery.Sort readSort(Scanner scanner) {
+        System.out.println("""
+                1 — ID по возрастанию; 2 — ID по убыванию
+                3 — фамилия по возрастанию; 4 — фамилия по убыванию
+                5 — оклад по возрастанию; 6 — оклад по убыванию
+                """);
+        return switch (read(scanner, "Сортировка: ")) {
+            case "1" -> EmployeeQuery.Sort.ID_ASC;
+            case "2" -> EmployeeQuery.Sort.ID_DESC;
+            case "3" -> EmployeeQuery.Sort.LAST_NAME_ASC;
+            case "4" -> EmployeeQuery.Sort.LAST_NAME_DESC;
+            case "5" -> EmployeeQuery.Sort.SALARY_ASC;
+            case "6" -> EmployeeQuery.Sort.SALARY_DESC;
+            default -> throw new IllegalArgumentException("Выберите сортировку от 1 до 6.");
+        };
     }
 
     private static Employee readData(Scanner scanner) {
