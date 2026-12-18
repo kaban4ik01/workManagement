@@ -25,5 +25,14 @@
         <SOURCES />
       </library>
     </orderEntry>
+    <orderEntry type="module-library">
+      <library name="PostgreSQL JDBC 42.7.13">
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/lib/postgresql-42.7.13.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
   </component>
 </module>

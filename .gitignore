@@ -31,3 +31,5 @@ bin/
 
 /копии/
 **/.idea/workspace.xml
+
+.env
