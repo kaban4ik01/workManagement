@@ -39,6 +39,10 @@ public final class EmployeeRepFile implements EmployeeRepository {
         serializer.writeAll(employees);
     }
 
+    public List<Employee> getAll() {
+        return employees.stream().map(EmployeeMapper::copy).toList();
+    }
+
     @Override
     public Optional<Employee> getById(long employeeId) {
         Employee.validateEmployeeId(employeeId);

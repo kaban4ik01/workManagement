@@ -1,18 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1850" height="2100" viewBox="0 0 1850 2100">
+<svg xmlns="http://www.w3.org/2000/svg" width="1850" height="2350" viewBox="0 0 1850 2350">
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#333" stroke-width="1.5"/></marker><marker id="triangle" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" orient="auto"><path d="M1 1 L13 7 L1 13 Z" fill="white" stroke="#333" stroke-width="1.2"/></marker></defs>
-<rect width="1850" height="2100" fill="white"/>
+<rect width="1850" height="2350" fill="white"/>
 <g font-family="DejaVu Sans, sans-serif" fill="#222">
 <polyline points="900,101 900,200" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#open)"/>
 <polyline points="450,480 450,450 750,450 750,416" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#triangle)"/>
+<polyline points="100,1000 40,1000 40,435 700,435 700,416" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#triangle)"/>
 <polyline points="1490,480 1490,450 1050,450 1050,416" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#triangle)"/>
 <polyline points="1780,1000 1820,1000 1820,435 1100,435 1100,416" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#triangle)"/>
+<polyline points="370,853 370,950" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#open)"/>
 <polyline points="1490,853 1490,950" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#open)"/>
-<polyline points="300,830 300,990" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#open)"/>
-<text x="312" y="925" font-size="13">ссылка</text>
+<polyline points="300,1323 300,1450" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="312" y="1400" font-size="13">ссылка</text>
 <polyline points="1490,1254 1490,1300" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#open)"/>
-<polyline points="280,1300 280,1220 370,1220 370,1114" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#triangle)"/>
-<polyline points="870,1300 870,1220 650,1220 650,1114" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#triangle)"/>
-<polyline points="1200,770 1160,770 1160,1560 700,1560 700,1600" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#open)"/>
+<polyline points="325,1700 325,1650 370,1650 370,1574" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#triangle)"/>
+<polyline points="875,1700 875,1650 650,1650 650,1574" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#triangle)"/>
+<polyline points="1200,770 1160,770 1160,2010 700,2010 700,2050" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#open)"/>
+<polyline points="640,770 680,770 680,1390 1140,1390 1140,1980 400,1980 400,2050" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#open)"/>
 <polyline points="1490,1627 1490,1740" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#open)"/>
 <rect x="700" y="20" width="400" height="81" fill="white" stroke="#333" stroke-width="1.3"/>
 <text x="900.0" y="46" text-anchor="middle" font-size="16" font-weight="bold">Main</text>
@@ -28,22 +31,40 @@
 <text x="612" y="354" font-size="13">+ replaceById(id, employee): Employee</text>
 <text x="612" y="377" font-size="13">+ deleteById(id): void</text>
 <text x="612" y="400" font-size="13">+ getCount(): long</text>
-<rect x="100" y="480" width="540" height="350" fill="white" stroke="#333" stroke-width="1.3"/>
-<text x="370.0" y="506" text-anchor="middle" font-size="16" font-weight="bold">EmployeeRepFile</text>
+<rect x="100" y="950" width="540" height="373" fill="white" stroke="#333" stroke-width="1.3"/>
+<text x="370.0" y="976" text-anchor="middle" font-size="16" font-weight="bold">EmployeeRepFile</text>
+<path d="M100 990 H640" stroke="#333"/>
+<text x="112" y="1015" font-size="13">− serializer: EmployeeSerializer</text>
+<text x="112" y="1038" font-size="13">− employees: List&lt;Employee&gt;</text>
+<path d="M100 1052 H640" stroke="#333"/>
+<text x="112" y="1077" font-size="13">+ EmployeeRepFile(serializer)</text>
+<text x="112" y="1100" font-size="13">+ readAll(): void</text>
+<text x="112" y="1123" font-size="13">+ writeAll(): void</text>
+<text x="112" y="1146" font-size="13">+ getAll(): List&lt;Employee&gt;</text>
+<text x="112" y="1169" font-size="13">+ sortBySalary(ascending): void</text>
+<text x="112" y="1192" font-size="13">+ getById(id): Optional&lt;Employee&gt;</text>
+<text x="112" y="1215" font-size="13">+ getKNShortList(k, n): List&lt;EmployeeShort&gt;</text>
+<text x="112" y="1238" font-size="13">+ add(employee): Employee</text>
+<text x="112" y="1261" font-size="13">+ replaceById(id, employee): Employee</text>
+<text x="112" y="1284" font-size="13">+ deleteById(id): void</text>
+<text x="112" y="1307" font-size="13">+ getCount(): long</text>
+<rect x="100" y="480" width="540" height="373" fill="white" stroke="#333" stroke-width="1.3"/>
+<text x="370.0" y="506" text-anchor="middle" font-size="16" font-weight="bold">EmployeeFileDecorator</text>
 <path d="M100 520 H640" stroke="#333"/>
-<text x="112" y="545" font-size="13">− serializer: EmployeeSerializer</text>
-<text x="112" y="568" font-size="13">− employees: List&lt;Employee&gt;</text>
+<text x="112" y="545" font-size="13">− repository: EmployeeRepFile</text>
+<text x="112" y="568" font-size="13">− query: EmployeeQuery</text>
 <path d="M100 582 H640" stroke="#333"/>
-<text x="112" y="607" font-size="13">+ EmployeeRepFile(serializer)</text>
-<text x="112" y="630" font-size="13">+ readAll(): void</text>
-<text x="112" y="653" font-size="13">+ writeAll(): void</text>
-<text x="112" y="676" font-size="13">+ sortBySalary(ascending): void</text>
-<text x="112" y="699" font-size="13">+ getById(id): Optional&lt;Employee&gt;</text>
-<text x="112" y="722" font-size="13">+ getKNShortList(k, n): List&lt;EmployeeShort&gt;</text>
-<text x="112" y="745" font-size="13">+ add(employee): Employee</text>
-<text x="112" y="768" font-size="13">+ replaceById(id, employee): Employee</text>
-<text x="112" y="791" font-size="13">+ deleteById(id): void</text>
-<text x="112" y="814" font-size="13">+ getCount(): long</text>
+<text x="112" y="607" font-size="13">+ EmployeeFileDecorator(repository)</text>
+<text x="112" y="630" font-size="13">+ getQuery(): EmployeeQuery</text>
+<text x="112" y="653" font-size="13">+ setQuery(query): void</text>
+<text x="112" y="676" font-size="13">+ getKNShortList(k, n, query): List&lt;EmployeeShort&gt;</text>
+<text x="112" y="699" font-size="13">+ getCount(query): long</text>
+<text x="112" y="722" font-size="13">+ getById(id): Optional&lt;Employee&gt;</text>
+<text x="112" y="745" font-size="13">+ getKNShortList(k, n): List&lt;EmployeeShort&gt;</text>
+<text x="112" y="768" font-size="13">+ add(employee): Employee</text>
+<text x="112" y="791" font-size="13">+ replaceById(id, employee): Employee</text>
+<text x="112" y="814" font-size="13">+ deleteById(id): void</text>
+<text x="112" y="837" font-size="13">+ getCount(): long</text>
 <rect x="1200" y="480" width="580" height="373" fill="white" stroke="#333" stroke-width="1.3"/>
 <text x="1490.0" y="506" text-anchor="middle" font-size="16" font-weight="bold">EmployeeDbDecorator</text>
 <path d="M1200 520 H1780" stroke="#333"/>
@@ -75,29 +96,29 @@
 <text x="1212" y="1192" font-size="13">+ replaceById(id, employee): Employee</text>
 <text x="1212" y="1215" font-size="13">+ deleteById(id): void</text>
 <text x="1212" y="1238" font-size="13">+ getCount(): long</text>
-<rect x="220" y="990" width="540" height="124" fill="white" stroke="#333" stroke-width="1.3"/>
-<text x="490.0" y="1012" text-anchor="middle" font-size="13">«interface»</text>
-<text x="490.0" y="1036" text-anchor="middle" font-size="16" font-weight="bold">EmployeeSerializer</text>
-<path d="M220 1050 H760" stroke="#333"/>
-<text x="232" y="1075" font-size="13">+ readAll(): List&lt;Employee&gt;</text>
-<text x="232" y="1098" font-size="13">+ writeAll(employees): void</text>
-<rect x="30" y="1300" width="500" height="189" fill="white" stroke="#333" stroke-width="1.3"/>
-<text x="280.0" y="1326" text-anchor="middle" font-size="16" font-weight="bold">EmployeeJsonSerializer</text>
-<path d="M30 1340 H530" stroke="#333"/>
-<text x="42" y="1365" font-size="13">− file: Path</text>
-<text x="42" y="1388" font-size="13">− gson: Gson</text>
-<path d="M30 1402 H530" stroke="#333"/>
-<text x="42" y="1427" font-size="13">+ EmployeeJsonSerializer(file)</text>
-<text x="42" y="1450" font-size="13">+ readAll(): List&lt;Employee&gt;</text>
-<text x="42" y="1473" font-size="13">+ writeAll(employees): void</text>
-<rect x="620" y="1300" width="500" height="166" fill="white" stroke="#333" stroke-width="1.3"/>
-<text x="870.0" y="1326" text-anchor="middle" font-size="16" font-weight="bold">EmployeeYamlSerializer</text>
-<path d="M620 1340 H1120" stroke="#333"/>
-<text x="632" y="1365" font-size="13">− file: Path</text>
-<path d="M620 1379 H1120" stroke="#333"/>
-<text x="632" y="1404" font-size="13">+ EmployeeYamlSerializer(file)</text>
-<text x="632" y="1427" font-size="13">+ readAll(): List&lt;Employee&gt;</text>
-<text x="632" y="1450" font-size="13">+ writeAll(employees): void</text>
+<rect x="220" y="1450" width="540" height="124" fill="white" stroke="#333" stroke-width="1.3"/>
+<text x="490.0" y="1472" text-anchor="middle" font-size="13">«interface»</text>
+<text x="490.0" y="1496" text-anchor="middle" font-size="16" font-weight="bold">EmployeeSerializer</text>
+<path d="M220 1510 H760" stroke="#333"/>
+<text x="232" y="1535" font-size="13">+ readAll(): List&lt;Employee&gt;</text>
+<text x="232" y="1558" font-size="13">+ writeAll(employees): void</text>
+<rect x="100" y="1700" width="450" height="189" fill="white" stroke="#333" stroke-width="1.3"/>
+<text x="325.0" y="1726" text-anchor="middle" font-size="16" font-weight="bold">EmployeeJsonSerializer</text>
+<path d="M100 1740 H550" stroke="#333"/>
+<text x="112" y="1765" font-size="13">− file: Path</text>
+<text x="112" y="1788" font-size="13">− gson: Gson</text>
+<path d="M100 1802 H550" stroke="#333"/>
+<text x="112" y="1827" font-size="13">+ EmployeeJsonSerializer(file)</text>
+<text x="112" y="1850" font-size="13">+ readAll(): List&lt;Employee&gt;</text>
+<text x="112" y="1873" font-size="13">+ writeAll(employees): void</text>
+<rect x="650" y="1700" width="450" height="166" fill="white" stroke="#333" stroke-width="1.3"/>
+<text x="875.0" y="1726" text-anchor="middle" font-size="16" font-weight="bold">EmployeeYamlSerializer</text>
+<path d="M650 1740 H1100" stroke="#333"/>
+<text x="662" y="1765" font-size="13">− file: Path</text>
+<path d="M650 1779 H1100" stroke="#333"/>
+<text x="662" y="1804" font-size="13">+ EmployeeYamlSerializer(file)</text>
+<text x="662" y="1827" font-size="13">+ readAll(): List&lt;Employee&gt;</text>
+<text x="662" y="1850" font-size="13">+ writeAll(employees): void</text>
 <rect x="1200" y="1300" width="580" height="327" fill="white" stroke="#333" stroke-width="1.3"/>
 <text x="1490.0" y="1326" text-anchor="middle" font-size="16" font-weight="bold">EmployeeRepDb</text>
 <path d="M1200 1340 H1780" stroke="#333"/>
@@ -113,29 +134,29 @@
 <text x="1212" y="1565" font-size="13">+ deleteById(id): void</text>
 <text x="1212" y="1588" font-size="13">+ getCount(): long</text>
 <text x="1212" y="1611" font-size="13">− getConnection(): Connection</text>
-<rect x="100" y="1600" width="800" height="232" fill="white" stroke="#333" stroke-width="1.3"/>
-<text x="500.0" y="1622" text-anchor="middle" font-size="13">«record»</text>
-<text x="500.0" y="1646" text-anchor="middle" font-size="16" font-weight="bold">EmployeeQuery</text>
-<path d="M100 1660 H900" stroke="#333"/>
-<text x="112" y="1685" font-size="13">− lastName: String</text>
-<text x="112" y="1708" font-size="13">− minSalary: BigDecimal</text>
-<text x="112" y="1731" font-size="13">− maxSalary: BigDecimal</text>
-<text x="112" y="1754" font-size="13">− sort: Sort</text>
-<path d="M100 1768 H900" stroke="#333"/>
-<text x="112" y="1793" font-size="13">+ EmployeeQuery(lastName, minSalary, maxSalary, sort)</text>
-<text x="112" y="1816" font-size="13" text-decoration="underline">+ all(): EmployeeQuery</text>
-<rect x="1150" y="1740" width="670" height="301" fill="white" stroke="#333" stroke-width="1.3"/>
-<text x="1485.0" y="1762" text-anchor="middle" font-size="13">«singleton»</text>
-<text x="1485.0" y="1786" text-anchor="middle" font-size="16" font-weight="bold">DatabaseConnectionManager</text>
-<path d="M1150 1800 H1820" stroke="#333"/>
-<text x="1162" y="1825" font-size="13" text-decoration="underline">− INSTANCE: DatabaseConnectionManager {readOnly}</text>
-<text x="1162" y="1848" font-size="13">− url: String</text>
-<text x="1162" y="1871" font-size="13">− user: String</text>
-<text x="1162" y="1894" font-size="13">− password: String</text>
-<text x="1162" y="1917" font-size="13">− initialized: boolean</text>
-<path d="M1150 1931 H1820" stroke="#333"/>
-<text x="1162" y="1956" font-size="13">− DatabaseConnectionManager()</text>
-<text x="1162" y="1979" font-size="13" text-decoration="underline">+ getInstance(): DatabaseConnectionManager</text>
-<text x="1162" y="2002" font-size="13">+ initialize(url, user, password): void</text>
-<text x="1162" y="2025" font-size="13">+ getConnection(): Connection</text>
+<rect x="100" y="2050" width="800" height="232" fill="white" stroke="#333" stroke-width="1.3"/>
+<text x="500.0" y="2072" text-anchor="middle" font-size="13">«record»</text>
+<text x="500.0" y="2096" text-anchor="middle" font-size="16" font-weight="bold">EmployeeQuery</text>
+<path d="M100 2110 H900" stroke="#333"/>
+<text x="112" y="2135" font-size="13">− lastName: String</text>
+<text x="112" y="2158" font-size="13">− minSalary: BigDecimal</text>
+<text x="112" y="2181" font-size="13">− maxSalary: BigDecimal</text>
+<text x="112" y="2204" font-size="13">− sort: Sort</text>
+<path d="M100 2218 H900" stroke="#333"/>
+<text x="112" y="2243" font-size="13">+ EmployeeQuery(lastName, minSalary, maxSalary, sort)</text>
+<text x="112" y="2266" font-size="13" text-decoration="underline">+ all(): EmployeeQuery</text>
+<rect x="1200" y="1740" width="620" height="301" fill="white" stroke="#333" stroke-width="1.3"/>
+<text x="1510.0" y="1762" text-anchor="middle" font-size="13">«singleton»</text>
+<text x="1510.0" y="1786" text-anchor="middle" font-size="16" font-weight="bold">DatabaseConnectionManager</text>
+<path d="M1200 1800 H1820" stroke="#333"/>
+<text x="1212" y="1825" font-size="13" text-decoration="underline">− INSTANCE: DatabaseConnectionManager {readOnly}</text>
+<text x="1212" y="1848" font-size="13">− url: String</text>
+<text x="1212" y="1871" font-size="13">− user: String</text>
+<text x="1212" y="1894" font-size="13">− password: String</text>
+<text x="1212" y="1917" font-size="13">− initialized: boolean</text>
+<path d="M1200 1931 H1820" stroke="#333"/>
+<text x="1212" y="1956" font-size="13">− DatabaseConnectionManager()</text>
+<text x="1212" y="1979" font-size="13" text-decoration="underline">+ getInstance(): DatabaseConnectionManager</text>
+<text x="1212" y="2002" font-size="13">+ initialize(url, user, password): void</text>
+<text x="1212" y="2025" font-size="13">+ getConnection(): Connection</text>
 </g></svg>

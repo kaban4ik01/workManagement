@@ -3,6 +3,7 @@ import model.Employee;
 import model.EmployeeShort;
 import repository.EmployeeDbAdapter;
 import repository.EmployeeDbDecorator;
+import repository.EmployeeFileDecorator;
 import repository.EmployeeQuery;
 import repository.EmployeeRepDb;
 import repository.EmployeeRepository;
@@ -42,7 +43,7 @@ public final class Main {
                 EmployeeSerializer serializer = useYaml ? new EmployeeYamlSerializer(file) : new EmployeeJsonSerializer(file);
                 fileRepository = new EmployeeRepFile(serializer);
                 fileRepository.readAll();
-                repository = fileRepository;
+                repository = new EmployeeFileDecorator(fileRepository);
                 System.out.println("Файл: " + file.toAbsolutePath());
                 System.out.println("Загружено сотрудников: " + repository.getCount());
             } else {
@@ -74,21 +75,20 @@ public final class Main {
 
     private static void runMenu(Scanner scanner, EmployeeRepository repository, EmployeeRepFile fileRepository) {
         boolean changed = false;
-        EmployeeDbDecorator databaseDecorator = repository instanceof EmployeeDbDecorator decorator ? decorator : null;
+        EmployeeQuery query = EmployeeQuery.all();
         try {
             while (true) {
                 if (fileRepository != null) {
                     System.out.println("""
 
                             1 — прочитать файл заново; 2 — сохранить в файл
-                            5 — сортировать по окладу
                             """);
                     System.out.println("Состояние: " + (changed ? "есть несохранённые изменения" : "изменений нет"));
                 } else {
                     System.out.println("\nИзменения сохраняются в БД сразу после выполнения команды.");
-                    System.out.println("5 — сортировка; 10 — фильтр; 11 — сбросить фильтр и сортировку");
                 }
                 System.out.println("""
+                        5 — сортировка; 10 — фильтр; 11 — сбросить фильтр и сортировку
                         3 — найти по ID; 4 — страница краткого списка
                         6 — добавить; 7 — заменить по ID; 8 — удалить по ID
                         9 — количество сотрудников; 0 — выход
@@ -96,10 +96,6 @@ public final class Main {
                 String choice = read(scanner, "Команда: ");
                 if (fileRepository == null && (choice.equals("1") || choice.equals("2"))) {
                     System.out.println("Эта команда доступна только при работе с файлом.");
-                    continue;
-                }
-                if (databaseDecorator == null && (choice.equals("10") || choice.equals("11"))) {
-                    System.out.println("Эта команда доступна только при работе с БД.");
                     continue;
                 }
                 try {
@@ -132,24 +128,10 @@ public final class Main {
                             }
                         }
                         case "5" -> {
-                            if (fileRepository != null) {
-                                String direction = read(scanner, "1 — по возрастанию, 2 — по убыванию: ");
-                                if (!direction.equals("1") && !direction.equals("2")) {
-                                    throw new IllegalArgumentException("Выберите 1 или 2.");
-                                }
-                                fileRepository.sortBySalary(direction.equals("1"));
-                                changed = true;
-                                System.out.println("Список отсортирован. Без оклада — в конце.");
-                                for (EmployeeShort employee : repository.getKNShortList(1, Integer.MAX_VALUE)) {
-                                    System.out.println(repository.getById(employee.getEmployeeId()).orElseThrow());
-                                }
-                            } else {
-                                EmployeeQuery query = databaseDecorator.getQuery();
-                                EmployeeQuery.Sort sort = readSort(scanner);
-                                databaseDecorator.setQuery(new EmployeeQuery(query.lastName(), query.minSalary(),
-                                        query.maxSalary(), sort));
-                                System.out.println("Сортировка установлена. Для просмотра выберите команду 4.");
-                            }
+                            EmployeeQuery.Sort sort = readSort(scanner);
+                            query = new EmployeeQuery(query.lastName(), query.minSalary(), query.maxSalary(), sort);
+                            setQuery(repository, query);
+                            System.out.println("Сортировка установлена. Для просмотра выберите команду 4.");
                         }
                         case "6" -> {
                             System.out.println("Добавлен сотрудник: " + repository.add(readData(scanner)));
@@ -174,15 +156,16 @@ public final class Main {
                             String lastName = read(scanner, "Часть фамилии (пусто — любая): ");
                             String minimum = read(scanner, "Минимальный оклад (пусто — без ограничения): ");
                             String maximum = read(scanner, "Максимальный оклад (пусто — без ограничения): ");
-                            EmployeeQuery query = new EmployeeQuery(lastName,
+                            query = new EmployeeQuery(lastName,
                                     minimum.isEmpty() ? null : new BigDecimal(minimum),
                                     maximum.isEmpty() ? null : new BigDecimal(maximum),
-                                    databaseDecorator.getQuery().sort());
-                            databaseDecorator.setQuery(query);
+                                    query.sort());
+                            setQuery(repository, query);
                             System.out.println("Фильтр установлен. Найдено сотрудников: " + repository.getCount());
                         }
                         case "11" -> {
-                            databaseDecorator.setQuery(EmployeeQuery.all());
+                            query = EmployeeQuery.all();
+                            setQuery(repository, query);
                             System.out.println("Фильтр сброшен, сортировка — по ID по возрастанию.");
                         }
                         case "0" -> {
@@ -202,6 +185,16 @@ public final class Main {
             }
         } catch (NoSuchElementException exception) {
             System.out.println("Ввод завершён." + (changed ? " Изменения не сохранены." : ""));
+        }
+    }
+
+    private static void setQuery(EmployeeRepository repository, EmployeeQuery query) {
+        if (repository instanceof EmployeeDbDecorator decorator) {
+            decorator.setQuery(query);
+        } else if (repository instanceof EmployeeFileDecorator decorator) {
+            decorator.setQuery(query);
+        } else {
+            throw new IllegalArgumentException("Репозиторий не поддерживает параметры выборки.");
         }
     }
 
