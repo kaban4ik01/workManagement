@@ -16,7 +16,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
-public final class EmployeeRepFile {
+public final class EmployeeRepFile implements EmployeeRepository {
     private final EmployeeSerializer serializer;
     private List<Employee> employees = new ArrayList<>();
 
@@ -39,12 +39,14 @@ public final class EmployeeRepFile {
         serializer.writeAll(employees);
     }
 
+    @Override
     public Optional<Employee> getById(long employeeId) {
         Employee.validateEmployeeId(employeeId);
         return employees.stream().filter(employee -> employee.getEmployeeId() == employeeId)
                 .findFirst().map(EmployeeMapper::copy);
     }
 
+    @Override
     public List<EmployeeShort> getKNShortList(int k, int n) {
         if (k < 1 || n < 1) {
             throw new IllegalArgumentException("Номер страницы и размер страницы должны быть больше нуля.");
@@ -59,6 +61,7 @@ public final class EmployeeRepFile {
                 .thenComparingLong(Employee::getEmployeeId));
     }
 
+    @Override
     public Employee add(Employee employee) {
         long maximum = employees.stream().mapToLong(Employee::getEmployeeId).max().orElse(0);
         long nextId;
@@ -72,6 +75,7 @@ public final class EmployeeRepFile {
         return EmployeeMapper.copy(stored);
     }
 
+    @Override
     public Employee replaceById(long employeeId, Employee employee) {
         Employee.validateEmployeeId(employeeId);
         for (int i = 0; i < employees.size(); i++) {
@@ -84,6 +88,7 @@ public final class EmployeeRepFile {
         throw notFound(employeeId);
     }
 
+    @Override
     public void deleteById(long employeeId) {
         Employee.validateEmployeeId(employeeId);
         if (!employees.removeIf(employee -> employee.getEmployeeId() == employeeId)) {
@@ -91,7 +96,8 @@ public final class EmployeeRepFile {
         }
     }
 
-    public int getCount() {
+    @Override
+    public long getCount() {
         return employees.size();
     }
 
