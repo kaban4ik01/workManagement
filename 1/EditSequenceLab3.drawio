@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="ЛР3. Пункт 3 — редактирование сотрудника">
+    <mxGraphModel grid="1" gridSize="10" page="0" pageWidth="1900" pageHeight="2390" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;ЛР3. Пункт 3 — редактирование сотрудника&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1800" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="User" value="&lt;b&gt;Пользователь&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="35" y="80" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="life_User" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="145" as="sourcePoint" />
+            <mxPoint x="140" y="2350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Home" value="&lt;b&gt;HomeFrame&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="295" y="80" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="life_Home" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="145" as="sourcePoint" />
+            <mxPoint x="400" y="2350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="HC" value="&lt;b&gt;HomeController&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="555" y="80" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="life_HC" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="145" as="sourcePoint" />
+            <mxPoint x="660" y="2350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Form" value="&lt;b&gt;EditEmployeeFrame&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="815" y="80" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="life_Form" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="145" as="sourcePoint" />
+            <mxPoint x="920" y="2350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="EC" value="&lt;b&gt;EditEmployeeController&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="80" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="life_EC" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1180" y="145" as="sourcePoint" />
+            <mxPoint x="1180" y="2350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Obs" value="&lt;b&gt;ObservableEmployeeRepository&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="80" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="life_Obs" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1440" y="145" as="sourcePoint" />
+            <mxPoint x="1440" y="2350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Repo" value="&lt;b&gt;EmployeeRepository (файл / БД)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1595" y="80" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="life_Repo" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1700" y="145" as="sourcePoint" />
+            <mxPoint x="1700" y="2350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0" value="выбор сотрудника; «Изменить»" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="140" y="195" as="sourcePoint" />
+            <mxPoint x="400" y="195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" value="editSelectedEmployee()" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="400" y="267" as="sourcePoint" />
+            <mxPoint x="660" y="267" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="new(repository, new EditEmployeeFrame(view), employeeId); open()" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="660" y="339" as="sourcePoint" />
+            <mxPoint x="1180" y="339" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="setLoading(true); setVisible(true) — модальное окно" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1180" y="411" as="sourcePoint" />
+            <mxPoint x="920" y="411" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="getById(employeeId) [SwingWorker]" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1180" y="483" as="sourcePoint" />
+            <mxPoint x="1440" y="483" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="getById(employeeId)" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1440" y="555" as="sourcePoint" />
+            <mxPoint x="1700" y="555" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="Optional&amp;lt;Employee&amp;gt;" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1700" y="627" as="sourcePoint" />
+            <mxPoint x="1440" y="627" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="Optional&amp;lt;Employee&amp;gt;" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1440" y="699" as="sourcePoint" />
+            <mxPoint x="1180" y="699" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="setFields(полные данные); setLoading(false) [EDT]" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1180" y="771" as="sourcePoint" />
+            <mxPoint x="920" y="771" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="изменение полей; «Сохранить»" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="140" y="843" as="sourcePoint" />
+            <mxPoint x="920" y="843" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="save()" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="920" y="915" as="sourcePoint" />
+            <mxPoint x="1180" y="915" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="getLastName(), getFirstName(), …" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1180" y="987" as="sourcePoint" />
+            <mxPoint x="920" y="987" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" value="setSaving(true)" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1180" y="1159" as="sourcePoint" />
+            <mxPoint x="920" y="1159" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" value="replaceById(employeeId, employee) [SwingWorker]" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1180" y="1231" as="sourcePoint" />
+            <mxPoint x="1440" y="1231" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="replaceById(employeeId, employee) — сохранение в хранилище" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1440" y="1303" as="sourcePoint" />
+            <mxPoint x="1700" y="1303" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="Employee с прежним ID — запись сохранена" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1700" y="1375" as="sourcePoint" />
+            <mxPoint x="1440" y="1375" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" value="onEmployeesChanged()" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1440" y="1447" as="sourcePoint" />
+            <mxPoint x="660" y="1447" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m17" value="Employee" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1440" y="1519" as="sourcePoint" />
+            <mxPoint x="1180" y="1519" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18" value="setSaving(false); dispose() [EDT]" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1180" y="1591" as="sourcePoint" />
+            <mxPoint x="920" y="1591" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19" value="open() завершён после закрытия модального окна" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1180" y="1663" as="sourcePoint" />
+            <mxPoint x="660" y="1663" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m20" value="getCount(), getKNShortList(currentPage, 20) [SwingWorker]" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="660" y="1735" as="sourcePoint" />
+            <mxPoint x="1440" y="1735" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m21" value="чтение текущей страницы" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1440" y="1807" as="sourcePoint" />
+            <mxPoint x="1700" y="1807" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m22" value="количество и List&amp;lt;EmployeeShort&amp;gt;" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1700" y="1879" as="sourcePoint" />
+            <mxPoint x="1440" y="1879" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m23" value="результат чтения" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="1440" y="1951" as="sourcePoint" />
+            <mxPoint x="660" y="1951" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m24" value="setRows(), setSummary(), setPageLabel() [EDT]" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+            <mxPoint x="660" y="2023" as="sourcePoint" />
+            <mxPoint x="400" y="2023" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="validate" value="&lt;b&gt;Валидация:&lt;/b&gt; нормализация ввода и создание Employee с прежним ID. Ошибка → showError(); форма остаётся открытой; replaceById() не вызывается." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1040" width="1800" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="missing" value="Запись не найдена или загрузка завершилась ошибкой → showError(), закрытие формы. Отмена загрузки не применяет её поздний результат." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2170" width="1800" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="observer" value="После успешной замены наблюдатель также обновляет открытую карточку DetailController. Неуспешная запись не отправляет уведомлений." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2220" width="1800" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="error" value="Ошибка сохранения → showError(), введённые поля сохранены для повторной попытки. «Отмена», Escape и закрытие окна не меняют данные." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2270" width="1800" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="close" value="После закрытия окна HomeController перечитывает текущую страницу. ID и общее количество сотрудников при редактировании сохраняются." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2320" width="1800" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

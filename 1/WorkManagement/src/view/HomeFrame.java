@@ -42,6 +42,7 @@ public final class HomeFrame extends JFrame {
             };
     private final JTable table = new JTable(tableModel);
     private final JButton addButton = new JButton("Добавить");
+    private final JButton editButton = new JButton("Изменить");
     private final JButton openButton = new JButton("Открыть");
     private final JButton previousButton = new JButton("Назад");
     private final JButton nextButton = new JButton("Вперёд");
@@ -59,6 +60,7 @@ public final class HomeFrame extends JFrame {
         toolbar.add(summaryLabel, BorderLayout.WEST);
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         actions.add(addButton);
+        actions.add(editButton);
         actions.add(openButton);
         toolbar.add(actions, BorderLayout.EAST);
         content.add(toolbar, BorderLayout.NORTH);
@@ -84,6 +86,7 @@ public final class HomeFrame extends JFrame {
         content.add(pagination, BorderLayout.SOUTH);
 
         openButton.setEnabled(false);
+        editButton.setEnabled(false);
         previousButton.setEnabled(false);
         nextButton.setEnabled(false);
         setContentPane(content);
@@ -119,6 +122,10 @@ public final class HomeFrame extends JFrame {
         addButton.setEnabled(enabled);
     }
 
+    public void setEditEnabled(boolean enabled) {
+        editButton.setEnabled(enabled);
+    }
+
     public void setNavigationEnabled(boolean previous, boolean next) {
         previousButton.setEnabled(previous);
         nextButton.setEnabled(next);
@@ -126,6 +133,10 @@ public final class HomeFrame extends JFrame {
 
     public void setOnAdd(Runnable action) {
         addButton.addActionListener(event -> action.run());
+    }
+
+    public void setOnEdit(Runnable action) {
+        editButton.addActionListener(event -> action.run());
     }
 
     public void setOnOpen(Runnable action) {

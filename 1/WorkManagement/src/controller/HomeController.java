@@ -7,6 +7,7 @@ import repository.ObservableEmployeeRepository;
 
 import view.AddEmployeeFrame;
 import view.DetailFrame;
+import view.EditEmployeeFrame;
 import view.HomeFrame;
 
 import java.util.List;
@@ -24,6 +25,7 @@ public final class HomeController implements EmployeeRepositoryListener {
     private SwingWorker<Page, Void> worker;
     private DetailController detailController;
     private AddEmployeeController addController;
+    private EditEmployeeController editController;
     private int currentPage = 1;
     private long totalPages = 1;
     private long totalCount;
@@ -35,6 +37,7 @@ public final class HomeController implements EmployeeRepositoryListener {
         this.repository = repository;
         this.view = view;
         view.setOnAdd(this::addEmployee);
+        view.setOnEdit(this::editSelectedEmployee);
         view.setOnOpen(this::openSelectedEmployee);
         view.setOnSelectionChanged(this::updateActions);
         view.setOnPreviousPage(() -> loadPage(currentPage - 1));
@@ -66,6 +69,9 @@ public final class HomeController implements EmployeeRepositoryListener {
         }
         if (addController != null) {
             addController.close();
+        }
+        if (editController != null) {
+            editController.close();
         }
         view.dispose();
     }
@@ -144,12 +150,13 @@ public final class HomeController implements EmployeeRepositoryListener {
         int selected = view.getSelectedRow();
         view.setAddEnabled(!loading);
         view.setOpenEnabled(!loading && selected >= 0 && selected < rows.size());
+        view.setEditEnabled(!loading && selected >= 0 && selected < rows.size());
         view.setNavigationEnabled(
                 !loading && currentPage > 1, !loading && currentPage < totalPages);
     }
 
     private void addEmployee() {
-        if (closed || loading || addController != null) {
+        if (closed || loading || addController != null || editController != null) {
             return;
         }
         addController = new AddEmployeeController(repository, new AddEmployeeFrame(view));
@@ -157,6 +164,27 @@ public final class HomeController implements EmployeeRepositoryListener {
             addController.open();
         } finally {
             addController = null;
+            loadPage(currentPage);
+        }
+    }
+
+    private void editSelectedEmployee() {
+        int selected = view.getSelectedRow();
+        if (closed
+                || loading
+                || addController != null
+                || editController != null
+                || selected < 0
+                || selected >= rows.size()) {
+            return;
+        }
+        long employeeId = rows.get(selected).getEmployeeId();
+        editController =
+                new EditEmployeeController(repository, new EditEmployeeFrame(view), employeeId);
+        try {
+            editController.open();
+        } finally {
+            editController = null;
             loadPage(currentPage);
         }
     }
