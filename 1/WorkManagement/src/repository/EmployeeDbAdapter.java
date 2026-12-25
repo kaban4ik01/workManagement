@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-public final class EmployeeDbAdapter implements EmployeeRepository {
+public final class EmployeeDbAdapter implements QueryableEmployeeRepository {
     private final EmployeeRepDb repository;
 
     public EmployeeDbAdapter(EmployeeRepDb repository) {
@@ -29,6 +29,7 @@ public final class EmployeeDbAdapter implements EmployeeRepository {
         return getKNShortList(k, n, EmployeeQuery.all());
     }
 
+    @Override
     public List<EmployeeShort> getKNShortList(int k, int n, EmployeeQuery query) {
         try {
             return repository.getKNShortList(k, n, query);
@@ -69,6 +70,7 @@ public final class EmployeeDbAdapter implements EmployeeRepository {
         return getCount(EmployeeQuery.all());
     }
 
+    @Override
     public long getCount(EmployeeQuery query) {
         try {
             return repository.getCount(query);

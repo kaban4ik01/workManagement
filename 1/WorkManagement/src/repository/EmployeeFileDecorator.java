@@ -12,7 +12,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-public final class EmployeeFileDecorator implements EmployeeRepository {
+public final class EmployeeFileDecorator implements QueryableEmployeeRepository {
     private final EmployeeRepFile repository;
     private EmployeeQuery query = EmployeeQuery.all();
 
@@ -38,6 +38,7 @@ public final class EmployeeFileDecorator implements EmployeeRepository {
         return getKNShortList(k, n, query);
     }
 
+    @Override
     public List<EmployeeShort> getKNShortList(int k, int n, EmployeeQuery query) {
         if (k < 1 || n < 1) {
             throw new IllegalArgumentException(
@@ -56,6 +57,7 @@ public final class EmployeeFileDecorator implements EmployeeRepository {
         return getCount(query);
     }
 
+    @Override
     public long getCount(EmployeeQuery query) {
         return filtered(query).count();
     }

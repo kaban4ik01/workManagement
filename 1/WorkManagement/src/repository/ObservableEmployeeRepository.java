@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public final class ObservableEmployeeRepository implements EmployeeRepository {
+public final class ObservableEmployeeRepository implements QueryableEmployeeRepository {
     private static final System.Logger LOGGER =
             System.getLogger(ObservableEmployeeRepository.class.getName());
 
@@ -39,7 +39,27 @@ public final class ObservableEmployeeRepository implements EmployeeRepository {
     }
 
     @Override
+    public synchronized List<EmployeeShort> getKNShortList(int k, int n, EmployeeQuery query) {
+        Objects.requireNonNull(query, "Параметры выборки обязательны.");
+        if (repository instanceof QueryableEmployeeRepository queryable) {
+            return queryable.getKNShortList(k, n, query);
+        }
+        requireUnfilteredQuery(query);
+        return repository.getKNShortList(k, n);
+    }
+
+    @Override
     public synchronized long getCount() {
+        return repository.getCount();
+    }
+
+    @Override
+    public synchronized long getCount(EmployeeQuery query) {
+        Objects.requireNonNull(query, "Параметры выборки обязательны.");
+        if (repository instanceof QueryableEmployeeRepository queryable) {
+            return queryable.getCount(query);
+        }
+        requireUnfilteredQuery(query);
         return repository.getCount();
     }
 
@@ -70,6 +90,12 @@ public final class ObservableEmployeeRepository implements EmployeeRepository {
             } catch (RuntimeException exception) {
                 LOGGER.log(System.Logger.Level.WARNING, "Ошибка наблюдателя.", exception);
             }
+        }
+    }
+
+    private static void requireUnfilteredQuery(EmployeeQuery query) {
+        if (!query.equals(EmployeeQuery.all())) {
+            throw new IllegalStateException("Репозиторий не поддерживает параметры выборки.");
         }
     }
 }

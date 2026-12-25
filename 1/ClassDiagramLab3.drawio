@@ -5,13 +5,13 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" value="&lt;b&gt;ЛР3. Пункты 1–5 — MVC и CRUD сотрудников&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontColor=#333333;" vertex="1" parent="1">
+        <mxCell id="title" value="&lt;b&gt;ЛР3. Пункты 1–6 — MVC, CRUD и фильтрация сотрудников&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontColor=#333333;" vertex="1" parent="1">
           <mxGeometry x="30" y="10" width="1680" height="40" as="geometry" />
         </mxCell>
         <mxCell id="App" value="&lt;b&gt;App&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ main(args: String[]): void&lt;br&gt;− openRepository(args): EmployeeRepository&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="650" y="80" width="440" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="HomeFrame" value="&lt;b&gt;HomeFrame : JFrame&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− table: JTable&lt;br&gt;+ setRows(rows): void&lt;br&gt;+ getSelectedRow(): int&lt;br&gt;+ setSummary(text), setPageLabel(text): void&lt;br&gt;+ setAddEnabled(enabled): void&lt;br&gt;+ setEditEnabled(enabled): void&lt;br&gt;+ setDeleteEnabled(enabled): void&lt;br&gt;+ setOpenEnabled(enabled): void&lt;br&gt;+ setNavigationEnabled(previous, next): void&lt;br&gt;+ setDeleting(deleting): void&lt;br&gt;+ setOnAdd(action), setOnEdit(action): void&lt;br&gt;+ setOnDelete(action), setOnOpen(action): void&lt;br&gt;+ setOnSelectionChanged(action): void&lt;br&gt;+ setOnPreviousPage(action): void&lt;br&gt;+ setOnNextPage(action): void&lt;br&gt;+ setOnClose(action): void&lt;br&gt;+ confirmDeletion(message): boolean&lt;br&gt;+ showError(message): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+        <mxCell id="HomeFrame" value="&lt;b&gt;HomeFrame : JFrame&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− table: JTable; filterFields: JTextField[3]&lt;br&gt;+ setRows(rows): void; getSelectedRow(): int&lt;br&gt;+ setSummary(text), setPageLabel(text): void&lt;br&gt;+ getLastNameFilter(): String&lt;br&gt;+ getMinSalaryFilter(), getMaxSalaryFilter(): String&lt;br&gt;+ setOnApplyFilter(action), setOnResetFilter(action): void&lt;br&gt;+ clearFilterFields(), setFilterEnabled(enabled): void&lt;br&gt;+ setAddEnabled(enabled), setEditEnabled(enabled): void&lt;br&gt;+ setDeleteEnabled(enabled), setOpenEnabled(enabled): void&lt;br&gt;+ setNavigationEnabled(previous, next): void&lt;br&gt;+ setDeleting(deleting): void&lt;br&gt;+ setOnAdd(action), setOnEdit(action): void&lt;br&gt;+ setOnDelete(action), setOnOpen(action): void&lt;br&gt;+ setOnSelectionChanged(action): void&lt;br&gt;+ setOnPreviousPage(action), setOnNextPage(action): void&lt;br&gt;+ setOnClose(action): void&lt;br&gt;+ confirmDeletion(message): boolean; showError(message): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="30" y="260" width="480" height="370" as="geometry" />
         </mxCell>
         <mxCell id="DetailFrame" value="&lt;b&gt;DetailFrame : JDialog&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− values: JTextField[7]&lt;br&gt;+ setDetails(details: String[]): void&lt;br&gt;+ setOnClose(action): void&lt;br&gt;+ showError(message): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
@@ -20,13 +20,13 @@
         <mxCell id="Listener" value="&lt;b&gt;«interface»&lt;br&gt;EmployeeRepositoryListener&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ onEmployeesChanged(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="650" y="280" width="440" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="HomeController" value="&lt;b&gt;HomeController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: ObservableEmployeeRepository&lt;br&gt;− view: HomeFrame&lt;br&gt;− currentPage: int&lt;br&gt;− rows: List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;− worker: SwingWorker&amp;lt;Page, Void&amp;gt;&lt;br&gt;− detailController: DetailController&lt;br&gt;− deleteController: DeleteEmployeeController&lt;br&gt;+ open(), close(): void&lt;br&gt;+ onEmployeesChanged(): void&lt;br&gt;− loadPage(requestedPage): void&lt;br&gt;− addEmployee(), editSelectedEmployee(): void&lt;br&gt;− deleteSelectedEmployee(): void&lt;br&gt;− openSelectedEmployee(): void&lt;br&gt;− showPage(page): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+        <mxCell id="HomeController" value="&lt;b&gt;HomeController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: ObservableEmployeeRepository&lt;br&gt;− view: HomeFrame; currentPage: int&lt;br&gt;− rows: List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;− worker: SwingWorker&amp;lt;Page, Void&amp;gt;&lt;br&gt;− query, displayedQuery: EmployeeQuery&lt;br&gt;+ open(), close(): void&lt;br&gt;+ onEmployeesChanged(): void&lt;br&gt;− loadPage(requestedPage): void&lt;br&gt;− applyFilter(), resetFilter(): void&lt;br&gt;− readSalaryBound(text): BigDecimal {static}&lt;br&gt;− addEmployee(), editSelectedEmployee(): void&lt;br&gt;− deleteSelectedEmployee(): void&lt;br&gt;− openSelectedEmployee(): void&lt;br&gt;− showPage(page): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="30" y="700" width="480" height="330" as="geometry" />
         </mxCell>
         <mxCell id="DetailController" value="&lt;b&gt;DetailController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: ObservableEmployeeRepository&lt;br&gt;− view: DetailFrame&lt;br&gt;− employeeId: long&lt;br&gt;− worker: SwingWorker&amp;lt;Optional&amp;lt;Employee&amp;gt;, Void&amp;gt;&lt;br&gt;+ open(): void&lt;br&gt;+ close(): void&lt;br&gt;+ onEmployeesChanged(): void&lt;br&gt;− refresh(): void&lt;br&gt;− showEmployee(employee): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="1250" y="700" width="480" height="280" as="geometry" />
         </mxCell>
-        <mxCell id="Observable" value="&lt;b&gt;ObservableEmployeeRepository&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: EmployeeRepository&lt;br&gt;− listeners: CopyOnWriteArrayList&amp;lt;EmployeeRepositoryListener&amp;gt;&lt;br&gt;+ addListener(listener): void&lt;br&gt;+ removeListener(listener): void&lt;br&gt;− notifyListeners(): void&lt;br&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ getCount(): long&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+        <mxCell id="Observable" value="&lt;b&gt;ObservableEmployeeRepository&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: EmployeeRepository&lt;br&gt;− listeners: CopyOnWriteArrayList&amp;lt;EmployeeRepositoryListener&amp;gt;&lt;br&gt;+ addListener(listener): void&lt;br&gt;+ removeListener(listener): void&lt;br&gt;− notifyListeners(): void&lt;br&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ getCount(): long&lt;br&gt;+ getCount(query): long&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="620" y="510" width="500" height="310" as="geometry" />
         </mxCell>
         <mxCell id="Repository" value="&lt;b&gt;«interface»&lt;br&gt;EmployeeRepository&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ getCount(): long&lt;br&gt;+ add(employee): Employee&lt;br&gt;+ replaceById(id, employee): Employee&lt;br&gt;+ deleteById(id): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
@@ -108,7 +108,7 @@
         <mxCell id="detail_employee" value="полная модель" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.7;exitY=1;entryX=0.7;entryY=0;" edge="1" parent="1" source="DetailController" target="Employee">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="legend" value="Чтение и запись — SwingWorker; компоненты Swing — EDT. Добавление — стр. 2; редактирование — стр. 3; общая форма — стр. 4; удаление — стр. 5; хранилища ЛР2 — стр. 6." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+        <mxCell id="legend" value="Чтение и запись — SwingWorker; компоненты Swing — EDT. Добавление — стр. 2; редактирование — стр. 3; общая форма — стр. 4; удаление — стр. 5; фильтрация — стр. 6; ЛР2 — стр. 7." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
           <mxGeometry x="30" y="1360" width="1680" height="40" as="geometry" />
         </mxCell>
       </root>
@@ -467,6 +467,88 @@
         </mxCell>
         <mxCell id="note3" value="Повторные действия и закрытие главного окна заблокированы до завершения удаления. Пустая последняя страница заменяется последней существующей." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
           <mxGeometry x="30" y="1420" width="1790" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ЛР3 — фильтрация">
+    <mxGraphModel grid="1" gridSize="10" page="0" pageWidth="1850" pageHeight="1730" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;ЛР3. Пункт 6 — фильтрация с использованием репозиториев ЛР2&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1790" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="View" value="&lt;b&gt;HomeFrame : JFrame&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− lastNameFilter, minSalaryFilter, maxSalaryFilter: JTextField&lt;br&gt;+ getLastNameFilter(): String&lt;br&gt;+ getMinSalaryFilter(), getMaxSalaryFilter(): String&lt;br&gt;+ setOnApplyFilter(action), setOnResetFilter(action): void&lt;br&gt;+ clearFilterFields(), setFilterEnabled(enabled): void&lt;br&gt;+ setRows(rows), setSummary(text), setPageLabel(text): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="120" width="520" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="Home" value="&lt;b&gt;HomeController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− query: EmployeeQuery — запрошенные условия&lt;br&gt;− displayedQuery: EmployeeQuery — показанная выборка&lt;br&gt;− worker: SwingWorker&amp;lt;Page, Void&amp;gt;&lt;br&gt;− applyFilter(), resetFilter(): void&lt;br&gt;− readSalaryBound(text): BigDecimal {static}&lt;br&gt;− loadPage(requestedPage): void&lt;br&gt;− showPage(page): void&lt;br&gt;− summaryText(): String&lt;br&gt;+ onEmployeesChanged(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="120" width="520" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Query" value="&lt;b&gt;«record» EmployeeQuery — ЛР2&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ lastName(): String&lt;br&gt;+ minSalary(), maxSalary(): BigDecimal&lt;br&gt;+ sort(): Sort&lt;br&gt;+ EmployeeQuery(...) — проверка границ&lt;br&gt;+ all(): EmployeeQuery {static}&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="120" width="520" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="Obs" value="&lt;b&gt;ObservableEmployeeRepository&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;«implements» QueryableEmployeeRepository&lt;br&gt;− repository: EmployeeRepository&lt;br&gt;+ getCount(query): long {synchronized}&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;  передаёт неизменяемые условия декоратору ЛР2&lt;br&gt;  getById(id) не зависит от фильтра списка&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="600" width="520" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="Queryable" value="&lt;b&gt;«interface»&lt;br&gt;QueryableEmployeeRepository&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getCount(query: EmployeeQuery): long&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="600" width="520" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="Repository" value="&lt;b&gt;«interface»&lt;br&gt;EmployeeRepository&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getById(id): Optional&amp;lt;Employee&amp;gt;&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;+ getCount(): long&lt;br&gt;+ add(), replaceById(), deleteById()&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="1000" width="520" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="Persistent" value="&lt;b&gt;PersistentEmployeeFileRepository&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;«implements» QueryableEmployeeRepository&lt;br&gt;+ getCount(query): long&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;  делегирует текущему EmployeeFileDecorator&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1000" width="520" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="DbDecorator" value="&lt;b&gt;EmployeeDbDecorator — ЛР2&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;«implements» QueryableEmployeeRepository&lt;br&gt;+ getCount(query): long&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;  делегирует адаптеру БД&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1000" width="520" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="File" value="&lt;b&gt;EmployeeFileDecorator — ЛР2&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;«implements» QueryableEmployeeRepository&lt;br&gt;+ getCount(query): long&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;− filtered(query): Stream&amp;lt;Employee&amp;gt;&lt;br&gt;  фильтрация → подсчёт / сортировка и страница&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1330" width="520" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="Db" value="&lt;b&gt;EmployeeDbAdapter / EmployeeRepDb — ЛР2&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ getCount(query): long&lt;br&gt;+ getKNShortList(k, n, query): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;  прежний SQL: ILIKE, salary &amp;gt;= ?, salary &amp;lt;= ?&lt;br&gt;  WHERE до COUNT / LIMIT и OFFSET&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1330" width="520" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="controls" value="поля, события и результат" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0;exitY=0.4;entryX=1;entryY=0.5;" edge="1" parent="1" source="Home" target="View">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="query" value="создаёт и проверяет" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="Home" target="Query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="read" value="один снимок query для count и rows" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Home" target="Obs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="implements" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=block;endFill=0;dashed=1;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="Obs" target="Queryable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="extends" value="расширяет" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=block;endFill=0;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Queryable" target="Repository">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="file_delegate" value="JSON / YAML" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.15;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Obs" target="Persistent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="728" y="900" />
+              <mxPoint x="290" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db_delegate" value="БД" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.6;exitY=1;entryX=0.6;entryY=0;" edge="1" parent="1" source="Obs" target="DbDecorator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="file_impl" value="повторно использует" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Persistent" target="File">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="db_impl" value="повторно использует" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="DbDecorator" target="Db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" value="Фильтры: часть фамилии без учёта регистра и включительный диапазон оклада. Пустая граница не ограничивает выборку; указанная граница исключает записи без оклада." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1570" width="1790" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="Применение / сброс → первая страница. CRUD и уведомления → текущая страница с прежним фильтром. Новый запрос отменяет старую задачу; её поздний результат игнорируется." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1620" width="1790" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note3" value="Изменение условий не вызывает запись и уведомление об изменении сотрудников. У обычного CRUD-репозитория разрешено чтение без условий, остальные запросы завершаются явной ошибкой." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1670" width="1790" height="40" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

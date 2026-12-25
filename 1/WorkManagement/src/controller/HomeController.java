@@ -2,6 +2,7 @@ package controller;
 
 import model.EmployeeShort;
 
+import repository.EmployeeQuery;
 import repository.EmployeeRepositoryListener;
 import repository.ObservableEmployeeRepository;
 
@@ -9,6 +10,7 @@ import view.DetailFrame;
 import view.EmployeeFormFrame;
 import view.HomeFrame;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -26,6 +28,8 @@ public final class HomeController implements EmployeeRepositoryListener {
     private AddEmployeeController addController;
     private EditEmployeeController editController;
     private DeleteEmployeeController deleteController;
+    private EmployeeQuery query = EmployeeQuery.all();
+    private EmployeeQuery displayedQuery = EmployeeQuery.all();
     private int currentPage = 1;
     private long totalPages = 1;
     private long totalCount;
@@ -43,6 +47,8 @@ public final class HomeController implements EmployeeRepositoryListener {
         view.setOnSelectionChanged(this::updateActions);
         view.setOnPreviousPage(() -> loadPage(currentPage - 1));
         view.setOnNextPage(() -> loadPage(currentPage + 1));
+        view.setOnApplyFilter(this::applyFilter);
+        view.setOnResetFilter(this::resetFilter);
         view.setOnClose(this::close);
     }
 
@@ -94,17 +100,22 @@ public final class HomeController implements EmployeeRepositoryListener {
             worker.cancel(true);
         }
         loading = true;
+        EmployeeQuery requestedQuery = query;
         view.setSummary("Загрузка…");
         updateActions();
         worker =
                 new SwingWorker<>() {
                     @Override
                     protected Page doInBackground() {
-                        long count = repository.getCount();
+                        long count = repository.getCount(requestedQuery);
                         long pages = count == 0 ? 1 : (count - 1) / PAGE_SIZE + 1;
                         int page = (int) Math.max(1, Math.min(requestedPage, pages));
                         return new Page(
-                                page, pages, count, repository.getKNShortList(page, PAGE_SIZE));
+                                page,
+                                pages,
+                                count,
+                                repository.getKNShortList(page, PAGE_SIZE, requestedQuery),
+                                requestedQuery);
                     }
 
                     @Override
@@ -117,12 +128,13 @@ public final class HomeController implements EmployeeRepositoryListener {
                         } catch (InterruptedException exception) {
                             Thread.currentThread().interrupt();
                         } catch (ExecutionException exception) {
+                            query = displayedQuery;
                             view.showError(
                                     "Не удалось загрузить список сотрудников.\n"
                                             + exception.getCause().getMessage());
                         } finally {
                             loading = false;
-                            view.setSummary("Всего: " + totalCount);
+                            view.setSummary(summaryText());
                             updateActions();
                         }
                     }
@@ -134,6 +146,7 @@ public final class HomeController implements EmployeeRepositoryListener {
         currentPage = page.number();
         totalPages = page.totalPages();
         totalCount = page.totalCount();
+        displayedQuery = page.query();
         rows = page.rows();
         Object[][] tableRows = new Object[rows.size()][3];
         for (int index = 0; index < rows.size(); index++) {
@@ -155,8 +168,61 @@ public final class HomeController implements EmployeeRepositoryListener {
         view.setOpenEnabled(selectedEmployee);
         view.setEditEnabled(selectedEmployee);
         view.setDeleteEnabled(selectedEmployee);
+        view.setFilterEnabled(
+                !closed
+                        && deleteController == null
+                        && addController == null
+                        && editController == null);
         view.setNavigationEnabled(
                 available && currentPage > 1, available && currentPage < totalPages);
+    }
+
+    private void applyFilter() {
+        if (closed || deleteController != null || addController != null || editController != null) {
+            return;
+        }
+        try {
+            query =
+                    new EmployeeQuery(
+                            view.getLastNameFilter(),
+                            readSalaryBound(view.getMinSalaryFilter()),
+                            readSalaryBound(view.getMaxSalaryFilter()),
+                            query.sort());
+        } catch (IllegalArgumentException exception) {
+            view.showError(exception.getMessage());
+            return;
+        }
+        loadPage(1);
+    }
+
+    private void resetFilter() {
+        if (closed || deleteController != null || addController != null || editController != null) {
+            return;
+        }
+        view.clearFilterFields();
+        query = new EmployeeQuery("", null, null, query.sort());
+        loadPage(1);
+    }
+
+    private String summaryText() {
+        boolean filtered =
+                !displayedQuery.lastName().isEmpty()
+                        || displayedQuery.minSalary() != null
+                        || displayedQuery.maxSalary() != null;
+        return (filtered ? "Найдено: " : "Всего: ") + totalCount;
+    }
+
+    private static BigDecimal readSalaryBound(String text) {
+        String value = text.strip();
+        if (value.isEmpty()) {
+            return null;
+        }
+        if (!value.matches("[0-9]+(?:[.,][0-9]+)?")) {
+            throw new IllegalArgumentException(
+                    "Граница оклада должна быть неотрицательным числом, например 30000 или"
+                            + " 30000,50.");
+        }
+        return new BigDecimal(value.replace(',', '.'));
     }
 
     private void addEmployee() {
@@ -240,7 +306,12 @@ public final class HomeController implements EmployeeRepositoryListener {
         deleteController.delete(employee);
     }
 
-    private record Page(int number, long totalPages, long totalCount, List<EmployeeShort> rows) {
+    private record Page(
+            int number,
+            long totalPages,
+            long totalCount,
+            List<EmployeeShort> rows,
+            EmployeeQuery query) {
         private Page {
             rows = List.copyOf(rows);
         }

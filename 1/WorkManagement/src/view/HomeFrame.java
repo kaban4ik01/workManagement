@@ -4,6 +4,9 @@ import java.awt.BorderLayout;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -20,6 +23,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.KeyStroke;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
@@ -48,6 +52,12 @@ public final class HomeFrame extends JFrame {
     private final JButton openButton = new JButton("Открыть");
     private final JButton previousButton = new JButton("Назад");
     private final JButton nextButton = new JButton("Вперёд");
+    private final JTextField lastNameFilter = new JTextField(14);
+    private final JTextField minSalaryFilter = new JTextField(6);
+    private final JTextField maxSalaryFilter = new JTextField(6);
+    private final JTextField[] filterFields = {lastNameFilter, minSalaryFilter, maxSalaryFilter};
+    private final JButton applyFilterButton = new JButton("Применить");
+    private final JButton resetFilterButton = new JButton("Сброс");
     private final JLabel summaryLabel = new JLabel(" ");
     private final JLabel pageLabel = new JLabel(" ");
 
@@ -66,7 +76,35 @@ public final class HomeFrame extends JFrame {
         actions.add(deleteButton);
         actions.add(openButton);
         toolbar.add(actions, BorderLayout.EAST);
-        content.add(toolbar, BorderLayout.NORTH);
+        JPanel top = new JPanel(new BorderLayout(0, 12));
+        top.add(toolbar, BorderLayout.NORTH);
+
+        JPanel filters = new JPanel(new GridBagLayout());
+        String[] filterNames = {"filterLastName", "filterMinSalary", "filterMaxSalary"};
+        String[] filterLabels = {"Фамилия", "Оклад от", "до"};
+        for (int index = 0; index < filterFields.length; index++) {
+            JLabel label = new JLabel(filterLabels[index]);
+            label.setLabelFor(filterFields[index]);
+            filterFields[index].setName(filterNames[index]);
+            GridBagConstraints labelConstraints = new GridBagConstraints();
+            labelConstraints.gridx = index * 2;
+            labelConstraints.insets = new Insets(0, index == 0 ? 0 : 12, 0, 6);
+            filters.add(label, labelConstraints);
+            GridBagConstraints fieldConstraints = new GridBagConstraints();
+            fieldConstraints.gridx = index * 2 + 1;
+            fieldConstraints.fill = GridBagConstraints.HORIZONTAL;
+            fieldConstraints.weightx = index == 0 ? 2 : 1;
+            filters.add(filterFields[index], fieldConstraints);
+        }
+        GridBagConstraints applyConstraints = new GridBagConstraints();
+        applyConstraints.gridx = 6;
+        applyConstraints.insets = new Insets(0, 12, 0, 8);
+        filters.add(applyFilterButton, applyConstraints);
+        GridBagConstraints resetConstraints = new GridBagConstraints();
+        resetConstraints.gridx = 7;
+        filters.add(resetFilterButton, resetConstraints);
+        top.add(filters, BorderLayout.SOUTH);
+        content.add(top, BorderLayout.NORTH);
 
         table.setName("employeesTable");
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -94,8 +132,8 @@ public final class HomeFrame extends JFrame {
         previousButton.setEnabled(false);
         nextButton.setEnabled(false);
         setContentPane(content);
-        setMinimumSize(new Dimension(620, 360));
-        setSize(820, 520);
+        setMinimumSize(new Dimension(620, 400));
+        setSize(820, 560);
         setLocationRelativeTo(null);
     }
 
@@ -108,6 +146,43 @@ public final class HomeFrame extends JFrame {
 
     public int getSelectedRow() {
         return table.getSelectedRow();
+    }
+
+    public String getLastNameFilter() {
+        return lastNameFilter.getText();
+    }
+
+    public String getMinSalaryFilter() {
+        return minSalaryFilter.getText();
+    }
+
+    public String getMaxSalaryFilter() {
+        return maxSalaryFilter.getText();
+    }
+
+    public void clearFilterFields() {
+        for (JTextField field : filterFields) {
+            field.setText("");
+        }
+    }
+
+    public void setFilterEnabled(boolean enabled) {
+        for (JTextField field : filterFields) {
+            field.setEnabled(enabled);
+        }
+        applyFilterButton.setEnabled(enabled);
+        resetFilterButton.setEnabled(enabled);
+    }
+
+    public void setOnApplyFilter(Runnable action) {
+        applyFilterButton.addActionListener(event -> action.run());
+        for (JTextField field : filterFields) {
+            field.addActionListener(event -> action.run());
+        }
+    }
+
+    public void setOnResetFilter(Runnable action) {
+        resetFilterButton.addActionListener(event -> action.run());
     }
 
     public void setSummary(String summary) {

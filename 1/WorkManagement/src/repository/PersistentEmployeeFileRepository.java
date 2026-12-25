@@ -11,7 +11,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 
-public final class PersistentEmployeeFileRepository implements EmployeeRepository {
+public final class PersistentEmployeeFileRepository implements QueryableEmployeeRepository {
     private final EmployeeSerializer serializer;
     private EmployeeFileDecorator repository;
 
@@ -31,8 +31,18 @@ public final class PersistentEmployeeFileRepository implements EmployeeRepositor
     }
 
     @Override
+    public List<EmployeeShort> getKNShortList(int k, int n, EmployeeQuery query) {
+        return repository.getKNShortList(k, n, query);
+    }
+
+    @Override
     public long getCount() {
         return repository.getCount();
+    }
+
+    @Override
+    public long getCount(EmployeeQuery query) {
+        return repository.getCount(query);
     }
 
     @Override
