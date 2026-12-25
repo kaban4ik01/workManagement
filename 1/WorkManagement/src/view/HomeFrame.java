@@ -41,6 +41,7 @@ public final class HomeFrame extends JFrame {
                 }
             };
     private final JTable table = new JTable(tableModel);
+    private final JButton addButton = new JButton("Добавить");
     private final JButton openButton = new JButton("Открыть");
     private final JButton previousButton = new JButton("Назад");
     private final JButton nextButton = new JButton("Вперёд");
@@ -56,7 +57,10 @@ public final class HomeFrame extends JFrame {
 
         JPanel toolbar = new JPanel(new BorderLayout());
         toolbar.add(summaryLabel, BorderLayout.WEST);
-        toolbar.add(openButton, BorderLayout.EAST);
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        actions.add(addButton);
+        actions.add(openButton);
+        toolbar.add(actions, BorderLayout.EAST);
         content.add(toolbar, BorderLayout.NORTH);
 
         table.setName("employeesTable");
@@ -111,9 +115,17 @@ public final class HomeFrame extends JFrame {
         openButton.setEnabled(enabled);
     }
 
+    public void setAddEnabled(boolean enabled) {
+        addButton.setEnabled(enabled);
+    }
+
     public void setNavigationEnabled(boolean previous, boolean next) {
         previousButton.setEnabled(previous);
         nextButton.setEnabled(next);
+    }
+
+    public void setOnAdd(Runnable action) {
+        addButton.addActionListener(event -> action.run());
     }
 
     public void setOnOpen(Runnable action) {

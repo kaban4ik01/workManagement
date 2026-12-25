@@ -5,6 +5,7 @@ import model.EmployeeShort;
 import repository.EmployeeRepositoryListener;
 import repository.ObservableEmployeeRepository;
 
+import view.AddEmployeeFrame;
 import view.DetailFrame;
 import view.HomeFrame;
 
@@ -22,6 +23,7 @@ public final class HomeController implements EmployeeRepositoryListener {
     private List<EmployeeShort> rows = List.of();
     private SwingWorker<Page, Void> worker;
     private DetailController detailController;
+    private AddEmployeeController addController;
     private int currentPage = 1;
     private long totalPages = 1;
     private long totalCount;
@@ -32,6 +34,7 @@ public final class HomeController implements EmployeeRepositoryListener {
     public HomeController(ObservableEmployeeRepository repository, HomeFrame view) {
         this.repository = repository;
         this.view = view;
+        view.setOnAdd(this::addEmployee);
         view.setOnOpen(this::openSelectedEmployee);
         view.setOnSelectionChanged(this::updateActions);
         view.setOnPreviousPage(() -> loadPage(currentPage - 1));
@@ -60,6 +63,9 @@ public final class HomeController implements EmployeeRepositoryListener {
         }
         if (detailController != null) {
             detailController.close();
+        }
+        if (addController != null) {
+            addController.close();
         }
         view.dispose();
     }
@@ -136,9 +142,23 @@ public final class HomeController implements EmployeeRepositoryListener {
 
     private void updateActions() {
         int selected = view.getSelectedRow();
+        view.setAddEnabled(!loading);
         view.setOpenEnabled(!loading && selected >= 0 && selected < rows.size());
         view.setNavigationEnabled(
                 !loading && currentPage > 1, !loading && currentPage < totalPages);
+    }
+
+    private void addEmployee() {
+        if (closed || loading || addController != null) {
+            return;
+        }
+        addController = new AddEmployeeController(repository, new AddEmployeeFrame(view));
+        try {
+            addController.open();
+        } finally {
+            addController = null;
+            loadPage(currentPage);
+        }
     }
 
     private void openSelectedEmployee() {

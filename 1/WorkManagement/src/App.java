@@ -4,11 +4,10 @@ import database.DatabaseConnectionManager;
 
 import repository.EmployeeDbAdapter;
 import repository.EmployeeDbDecorator;
-import repository.EmployeeFileDecorator;
 import repository.EmployeeRepDb;
-import repository.EmployeeRepFile;
 import repository.EmployeeRepository;
 import repository.ObservableEmployeeRepository;
+import repository.PersistentEmployeeFileRepository;
 
 import serializer.EmployeeJsonSerializer;
 import serializer.EmployeeSerializer;
@@ -73,9 +72,7 @@ public final class App {
         } else {
             throw new IllegalArgumentException("Выберите файл JSON или YAML.");
         }
-        EmployeeRepFile repository = new EmployeeRepFile(serializer);
-        repository.readAll();
-        return new EmployeeFileDecorator(repository);
+        return new PersistentEmployeeFileRepository(serializer);
     }
 
     private static EmployeeRepository openDatabaseRepository() throws IOException {
