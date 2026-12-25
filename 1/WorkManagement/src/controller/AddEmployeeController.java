@@ -4,35 +4,37 @@ import model.Employee;
 
 import repository.ObservableEmployeeRepository;
 
-import view.AddEmployeeFrame;
+import view.EmployeeFormFrame;
 
-import java.math.BigDecimal;
 import java.util.concurrent.ExecutionException;
 
 import javax.swing.SwingWorker;
 
-public final class AddEmployeeController {
-    private final ObservableEmployeeRepository repository;
-    private final AddEmployeeFrame view;
+public final class AddEmployeeController extends BaseEmployeeFormController {
     private boolean opened;
     private boolean closed;
     private boolean saving;
 
-    public AddEmployeeController(ObservableEmployeeRepository repository, AddEmployeeFrame view) {
-        this.repository = repository;
-        this.view = view;
+    public AddEmployeeController(ObservableEmployeeRepository repository, EmployeeFormFrame view) {
+        super(repository, view);
         view.setOnSave(this::save);
         view.setOnClose(this::close);
     }
 
+    @Override
     public void open() {
         if (opened || closed) {
             return;
         }
         opened = true;
+        view.setTitle("Добавление сотрудника");
+        view.setSaveButtonText("Добавить");
+        view.setFields(new String[] {"", "", "", "", "", ""});
+        view.setLoading(false);
         view.setVisible(true);
     }
 
+    @Override
     public void close() {
         if (closed || saving) {
             return;
@@ -81,27 +83,5 @@ public final class AddEmployeeController {
                 }
             }
         }.execute();
-    }
-
-    private Employee readEmployee() {
-        String patronymic = view.getPatronymic().strip();
-        return new Employee(
-                view.getLastName().strip(),
-                view.getFirstName().strip(),
-                patronymic.isEmpty() ? null : patronymic,
-                view.getPhone().strip(),
-                view.getEmail().strip(),
-                readSalary(view.getSalary().strip()));
-    }
-
-    private static BigDecimal readSalary(String value) {
-        if (value.isEmpty()) {
-            return null;
-        }
-        if (!value.matches("[0-9]+(?:[.,][0-9]+)?")) {
-            throw new IllegalArgumentException(
-                    "Оклад должен быть положительным числом, например 50000 или 50000,50.");
-        }
-        return new BigDecimal(value.replace(',', '.'));
     }
 }

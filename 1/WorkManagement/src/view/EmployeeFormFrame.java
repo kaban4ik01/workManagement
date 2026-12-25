@@ -23,7 +23,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.KeyStroke;
 
-public final class EditEmployeeFrame extends JDialog {
+public final class EmployeeFormFrame extends JDialog {
     private static final long serialVersionUID = 1L;
 
     private final JTextField lastNameField = new JTextField(25);
@@ -35,11 +35,12 @@ public final class EditEmployeeFrame extends JDialog {
     private final JTextField[] fields = {
         lastNameField, firstNameField, patronymicField, phoneField, emailField, salaryField
     };
-    private final JButton saveButton = new JButton("Сохранить");
+    private String saveButtonText = "Сохранить";
+    private final JButton saveButton = new JButton(saveButtonText);
     private final JButton cancelButton = new JButton("Отмена");
 
-    public EditEmployeeFrame(JFrame owner) {
-        super(owner, "Редактирование сотрудника", ModalityType.DOCUMENT_MODAL);
+    public EmployeeFormFrame(JFrame owner) {
+        super(owner, "Сотрудник", ModalityType.DOCUMENT_MODAL);
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
 
         JPanel content = new JPanel(new BorderLayout(0, 20));
@@ -103,6 +104,11 @@ public final class EditEmployeeFrame extends JDialog {
         return salaryField.getText();
     }
 
+    public void setSaveButtonText(String text) {
+        saveButtonText = text;
+        saveButton.setText(text);
+    }
+
     public void setFields(String[] values) {
         for (int index = 0; index < fields.length; index++) {
             fields[index].setText(values[index]);
@@ -124,7 +130,7 @@ public final class EditEmployeeFrame extends JDialog {
         }
         saveButton.setEnabled(!saving);
         cancelButton.setEnabled(!saving);
-        saveButton.setText(saving ? "Сохранение…" : "Сохранить");
+        saveButton.setText(saving ? "Сохранение…" : saveButtonText);
         setCursor(Cursor.getPredefinedCursor(saving ? Cursor.WAIT_CURSOR : Cursor.DEFAULT_CURSOR));
     }
 

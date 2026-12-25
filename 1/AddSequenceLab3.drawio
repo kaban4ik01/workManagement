@@ -35,7 +35,7 @@
             <mxPoint x="660" y="1900" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="Form" value="&lt;b&gt;AddEmployeeFrame&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+        <mxCell id="Form" value="&lt;b&gt;EmployeeFormFrame&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="815" y="80" width="210" height="65" as="geometry" />
         </mxCell>
         <mxCell id="life_Form" style="endArrow=none;dashed=1;strokeColor=#999999;" edge="1" parent="1">
@@ -85,7 +85,7 @@
             <mxPoint x="660" y="267" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m2" value="new(repository, new AddEmployeeFrame(view)); open()" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
+        <mxCell id="m2" value="new(repository, new EmployeeFormFrame(view)); open()" style="html=1;endArrow=open;endFill=0;rounded=0;fontFamily=Helvetica;fontSize=13;labelBackgroundColor=#ffffff;strokeColor=#333333;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="0" y="-12" as="offset" />
             <mxPoint x="660" y="339" as="sourcePoint" />

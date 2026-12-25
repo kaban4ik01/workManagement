@@ -4,17 +4,14 @@ import model.Employee;
 
 import repository.ObservableEmployeeRepository;
 
-import view.EditEmployeeFrame;
+import view.EmployeeFormFrame;
 
-import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 
 import javax.swing.SwingWorker;
 
-public final class EditEmployeeController {
-    private final ObservableEmployeeRepository repository;
-    private final EditEmployeeFrame view;
+public final class EditEmployeeController extends BaseEmployeeFormController {
     private final long employeeId;
     private SwingWorker<Optional<Employee>, Void> loader;
     private boolean opened;
@@ -23,15 +20,16 @@ public final class EditEmployeeController {
     private boolean saving;
 
     public EditEmployeeController(
-            ObservableEmployeeRepository repository, EditEmployeeFrame view, long employeeId) {
-        this.repository = repository;
-        this.view = view;
+            ObservableEmployeeRepository repository, EmployeeFormFrame view, long employeeId) {
+        super(repository, view);
         this.employeeId = employeeId;
         view.setTitle("Редактирование сотрудника №" + employeeId);
+        view.setSaveButtonText("Сохранить");
         view.setOnSave(this::save);
         view.setOnClose(this::close);
     }
 
+    @Override
     public void open() {
         if (opened || closed) {
             return;
@@ -41,6 +39,7 @@ public final class EditEmployeeController {
         view.setVisible(true);
     }
 
+    @Override
     public void close() {
         if (closed || saving) {
             return;
@@ -111,6 +110,7 @@ public final class EditEmployeeController {
         Employee employee;
         try {
             employee = readEmployee();
+            employee.setEmployeeId(employeeId);
         } catch (IllegalArgumentException exception) {
             view.showError(exception.getMessage());
             return;
@@ -144,28 +144,5 @@ public final class EditEmployeeController {
                 }
             }
         }.execute();
-    }
-
-    private Employee readEmployee() {
-        String patronymic = view.getPatronymic().strip();
-        return new Employee(
-                employeeId,
-                view.getLastName().strip(),
-                view.getFirstName().strip(),
-                patronymic.isEmpty() ? null : patronymic,
-                view.getPhone().strip(),
-                view.getEmail().strip(),
-                readSalary(view.getSalary().strip()));
-    }
-
-    private static BigDecimal readSalary(String value) {
-        if (value.isEmpty()) {
-            return null;
-        }
-        if (!value.matches("[0-9]+(?:[.,][0-9]+)?")) {
-            throw new IllegalArgumentException(
-                    "Оклад должен быть положительным числом, например 50000 или 50000,50.");
-        }
-        return new BigDecimal(value.replace(',', '.'));
     }
 }

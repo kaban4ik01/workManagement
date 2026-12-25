@@ -5,9 +5,8 @@ import model.EmployeeShort;
 import repository.EmployeeRepositoryListener;
 import repository.ObservableEmployeeRepository;
 
-import view.AddEmployeeFrame;
 import view.DetailFrame;
-import view.EditEmployeeFrame;
+import view.EmployeeFormFrame;
 import view.HomeFrame;
 
 import java.util.List;
@@ -159,7 +158,7 @@ public final class HomeController implements EmployeeRepositoryListener {
         if (closed || loading || addController != null || editController != null) {
             return;
         }
-        addController = new AddEmployeeController(repository, new AddEmployeeFrame(view));
+        addController = new AddEmployeeController(repository, new EmployeeFormFrame(view));
         try {
             addController.open();
         } finally {
@@ -180,7 +179,7 @@ public final class HomeController implements EmployeeRepositoryListener {
         }
         long employeeId = rows.get(selected).getEmployeeId();
         editController =
-                new EditEmployeeController(repository, new EditEmployeeFrame(view), employeeId);
+                new EditEmployeeController(repository, new EmployeeFormFrame(view), employeeId);
         try {
             editController.open();
         } finally {
