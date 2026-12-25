@@ -1,0 +1,177 @@
+package view;
+
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
+import javax.swing.AbstractAction;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.KeyStroke;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+
+public final class HomeFrame extends JFrame {
+    private static final long serialVersionUID = 1L;
+
+    private final DefaultTableModel tableModel =
+            new DefaultTableModel(new String[] {"ID", "ФИО", "Телефон"}, 0) {
+                private static final long serialVersionUID = 1L;
+
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false;
+                }
+
+                @Override
+                public Class<?> getColumnClass(int column) {
+                    return column == 0 ? Long.class : String.class;
+                }
+            };
+    private final JTable table = new JTable(tableModel);
+    private final JButton openButton = new JButton("Открыть");
+    private final JButton previousButton = new JButton("Назад");
+    private final JButton nextButton = new JButton("Вперёд");
+    private final JLabel summaryLabel = new JLabel(" ");
+    private final JLabel pageLabel = new JLabel(" ");
+
+    public HomeFrame() {
+        super("Сотрудники");
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+        JPanel content = new JPanel(new BorderLayout(0, 12));
+        content.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+
+        JPanel toolbar = new JPanel(new BorderLayout());
+        toolbar.add(summaryLabel, BorderLayout.WEST);
+        toolbar.add(openButton, BorderLayout.EAST);
+        content.add(toolbar, BorderLayout.NORTH);
+
+        table.setName("employeesTable");
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        table.setRowHeight(28);
+        table.setShowVerticalLines(false);
+        table.setShowHorizontalLines(false);
+        table.setIntercellSpacing(new Dimension(8, 0));
+        table.setFillsViewportHeight(true);
+        table.getTableHeader().setReorderingAllowed(false);
+        table.getColumnModel().getColumn(0).setPreferredWidth(70);
+        table.getColumnModel().getColumn(0).setMaxWidth(100);
+        table.getColumnModel().getColumn(1).setPreferredWidth(420);
+        table.getColumnModel().getColumn(2).setPreferredWidth(200);
+        content.add(new JScrollPane(table), BorderLayout.CENTER);
+
+        JPanel pagination = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        pagination.add(previousButton);
+        pagination.add(pageLabel);
+        pagination.add(nextButton);
+        content.add(pagination, BorderLayout.SOUTH);
+
+        openButton.setEnabled(false);
+        previousButton.setEnabled(false);
+        nextButton.setEnabled(false);
+        setContentPane(content);
+        setMinimumSize(new Dimension(620, 360));
+        setSize(820, 520);
+        setLocationRelativeTo(null);
+    }
+
+    public void setRows(Object[][] rows) {
+        tableModel.setRowCount(0);
+        for (Object[] row : rows) {
+            tableModel.addRow(row);
+        }
+    }
+
+    public int getSelectedRow() {
+        return table.getSelectedRow();
+    }
+
+    public void setSummary(String summary) {
+        summaryLabel.setText(summary);
+    }
+
+    public void setPageLabel(String page) {
+        pageLabel.setText(page);
+    }
+
+    public void setOpenEnabled(boolean enabled) {
+        openButton.setEnabled(enabled);
+    }
+
+    public void setNavigationEnabled(boolean previous, boolean next) {
+        previousButton.setEnabled(previous);
+        nextButton.setEnabled(next);
+    }
+
+    public void setOnOpen(Runnable action) {
+        openButton.addActionListener(event -> action.run());
+        table.addMouseListener(
+                new MouseAdapter() {
+                    @Override
+                    public void mouseClicked(MouseEvent event) {
+                        if (event.getButton() == MouseEvent.BUTTON1
+                                && event.getClickCount() == 2
+                                && table.rowAtPoint(event.getPoint()) >= 0) {
+                            action.run();
+                        }
+                    }
+                });
+        table.getInputMap(JComponent.WHEN_FOCUSED).put(KeyStroke.getKeyStroke("ENTER"), "open");
+        table.getActionMap()
+                .put(
+                        "open",
+                        new AbstractAction() {
+                            private static final long serialVersionUID = 1L;
+
+                            @Override
+                            public void actionPerformed(ActionEvent event) {
+                                action.run();
+                            }
+                        });
+    }
+
+    public void setOnSelectionChanged(Runnable action) {
+        table.getSelectionModel()
+                .addListSelectionListener(
+                        event -> {
+                            if (!event.getValueIsAdjusting()) {
+                                action.run();
+                            }
+                        });
+    }
+
+    public void setOnPreviousPage(Runnable action) {
+        previousButton.addActionListener(event -> action.run());
+    }
+
+    public void setOnNextPage(Runnable action) {
+        nextButton.addActionListener(event -> action.run());
+    }
+
+    public void setOnClose(Runnable action) {
+        addWindowListener(
+                new WindowAdapter() {
+                    @Override
+                    public void windowClosed(WindowEvent event) {
+                        action.run();
+                    }
+                });
+    }
+
+    public void showError(String message) {
+        JOptionPane.showMessageDialog(this, message, "Ошибка", JOptionPane.ERROR_MESSAGE);
+    }
+}
