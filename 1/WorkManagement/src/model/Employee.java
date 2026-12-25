@@ -1,9 +1,9 @@
 package model;
 
-import mapper.EmployeeMapper;
-
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+
+import mapper.EmployeeMapper;
 
 import java.math.BigDecimal;
 import java.util.Objects;
@@ -17,15 +17,25 @@ public class Employee {
     private String email;
     private BigDecimal salary;
 
-    public Employee(long employeeId, String lastName, String firstName,
-                    String patronymic, String phone, String email,
-                    BigDecimal salary) {
+    public Employee(
+            long employeeId,
+            String lastName,
+            String firstName,
+            String patronymic,
+            String phone,
+            String email,
+            BigDecimal salary) {
         this(lastName, firstName, patronymic, phone, email, salary);
         setEmployeeId(employeeId);
     }
 
-    public Employee(String lastName, String firstName, String patronymic,
-                    String phone, String email, BigDecimal salary) {
+    public Employee(
+            String lastName,
+            String firstName,
+            String patronymic,
+            String phone,
+            String email,
+            BigDecimal salary) {
         setLastName(lastName);
         setFirstName(firstName);
         setPatronymic(patronymic);
@@ -34,13 +44,18 @@ public class Employee {
         setSalary(salary);
     }
 
-    public Employee(long employeeId, String lastName, String firstName,
-                    String patronymic, String phone, String email) {
+    public Employee(
+            long employeeId,
+            String lastName,
+            String firstName,
+            String patronymic,
+            String phone,
+            String email) {
         this(employeeId, lastName, firstName, patronymic, phone, email, null);
     }
 
-    public Employee(long employeeId, String lastName, String firstName,
-                    String phone, String email) {
+    public Employee(
+            long employeeId, String lastName, String firstName, String phone, String email) {
         this(employeeId, lastName, firstName, null, phone, email, null);
     }
 
@@ -49,14 +64,24 @@ public class Employee {
     }
 
     private Employee(String[] fields) {
-        this(parseEmployeeId(fields[0]), fields[1], fields[2], fields[3],
-                fields[4], fields[5], parseSalary(fields[6]));
+        this(
+                parseEmployeeId(fields[0]),
+                fields[1],
+                fields[2],
+                fields[3],
+                fields[4],
+                fields[5],
+                parseSalary(fields[6]));
     }
 
     public Employee(JsonObject json) {
-        this(readJsonEmployeeId(json), readJsonText(json, "lastName"),
-                readJsonText(json, "firstName"), readJsonText(json, "patronymic"),
-                readJsonText(json, "phone"), readJsonText(json, "email"),
+        this(
+                readJsonEmployeeId(json),
+                readJsonText(json, "lastName"),
+                readJsonText(json, "firstName"),
+                readJsonText(json, "patronymic"),
+                readJsonText(json, "phone"),
+                readJsonText(json, "email"),
                 readJsonSalary(json));
     }
 
@@ -124,15 +149,26 @@ public class Employee {
 
     @Override
     public String toString() {
-        return "Employee{" +
-                "employeeId=" + employeeId +
-                ", lastName='" + lastName + '\'' +
-                ", firstName='" + firstName + '\'' +
-                ", patronymic=" + (patronymic == null ? "null" : "'" + patronymic + "'") +
-                ", phone='" + phone + '\'' +
-                ", email='" + email + '\'' +
-                ", salary=" + (salary == null ? "null" : salary.toPlainString()) +
-                '}';
+        return "Employee{"
+                + "employeeId="
+                + employeeId
+                + ", lastName='"
+                + lastName
+                + '\''
+                + ", firstName='"
+                + firstName
+                + '\''
+                + ", patronymic="
+                + (patronymic == null ? "null" : "'" + patronymic + "'")
+                + ", phone='"
+                + phone
+                + '\''
+                + ", email='"
+                + email
+                + '\''
+                + ", salary="
+                + (salary == null ? "null" : salary.toPlainString())
+                + '}';
     }
 
     public String toShortString() {
@@ -182,7 +218,8 @@ public class Employee {
 
     public static void validateEmail(String email) {
         if (email == null || !email.matches("(?U)[^\\s@]+@[^\\s@.]+(?:\\.[^\\s@.]+)+")) {
-            throw new IllegalArgumentException("Email должен иметь формат имя@домен.зона без пробелов.");
+            throw new IllegalArgumentException(
+                    "Email должен иметь формат имя@домен.зона без пробелов.");
         }
     }
 
@@ -204,8 +241,9 @@ public class Employee {
         }
         String[] fields = data.split(";", -1);
         if (fields.length != 7) {
-            throw new IllegalArgumentException("Строка должна содержать ровно 7 полей через ;: "
-                    + "ID;фамилия;имя;отчество;телефон;email;оклад.");
+            throw new IllegalArgumentException(
+                    "Строка должна содержать ровно 7 полей через ;: "
+                            + "ID;фамилия;имя;отчество;телефон;email;оклад.");
         }
         return fields;
     }
@@ -214,7 +252,8 @@ public class Employee {
         try {
             return Long.parseLong(value);
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("ID должен быть целым числом в диапазоне long.", exception);
+            throw new IllegalArgumentException(
+                    "ID должен быть целым числом в диапазоне long.", exception);
         }
     }
 
@@ -225,7 +264,8 @@ public class Employee {
         try {
             return new BigDecimal(value);
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("Оклад должен быть числом с точкой в качестве разделителя.", exception);
+            throw new IllegalArgumentException(
+                    "Оклад должен быть числом с точкой в качестве разделителя.", exception);
         }
     }
 
@@ -255,7 +295,8 @@ public class Employee {
         try {
             return value.getAsBigDecimal();
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("Поле JSON " + field + " содержит некорректное число.", exception);
+            throw new IllegalArgumentException(
+                    "Поле JSON " + field + " содержит некорректное число.", exception);
         }
     }
 
@@ -271,7 +312,8 @@ public class Employee {
         try {
             return readJsonNumber(json, "employeeId").longValueExact();
         } catch (ArithmeticException exception) {
-            throw new IllegalArgumentException("ID в JSON должен быть целым числом в диапазоне long.", exception);
+            throw new IllegalArgumentException(
+                    "ID в JSON должен быть целым числом в диапазоне long.", exception);
         }
     }
 }
