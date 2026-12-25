@@ -25,6 +25,7 @@ public final class HomeController implements EmployeeRepositoryListener {
     private DetailController detailController;
     private AddEmployeeController addController;
     private EditEmployeeController editController;
+    private DeleteEmployeeController deleteController;
     private int currentPage = 1;
     private long totalPages = 1;
     private long totalCount;
@@ -37,6 +38,7 @@ public final class HomeController implements EmployeeRepositoryListener {
         this.view = view;
         view.setOnAdd(this::addEmployee);
         view.setOnEdit(this::editSelectedEmployee);
+        view.setOnDelete(this::deleteSelectedEmployee);
         view.setOnOpen(this::openSelectedEmployee);
         view.setOnSelectionChanged(this::updateActions);
         view.setOnPreviousPage(() -> loadPage(currentPage - 1));
@@ -55,7 +57,7 @@ public final class HomeController implements EmployeeRepositoryListener {
     }
 
     public void close() {
-        if (closed) {
+        if (closed || deleteController != null) {
             return;
         }
         closed = true;
@@ -147,15 +149,22 @@ public final class HomeController implements EmployeeRepositoryListener {
 
     private void updateActions() {
         int selected = view.getSelectedRow();
-        view.setAddEnabled(!loading);
-        view.setOpenEnabled(!loading && selected >= 0 && selected < rows.size());
-        view.setEditEnabled(!loading && selected >= 0 && selected < rows.size());
+        boolean available = !closed && !loading && deleteController == null;
+        boolean selectedEmployee = available && selected >= 0 && selected < rows.size();
+        view.setAddEnabled(available);
+        view.setOpenEnabled(selectedEmployee);
+        view.setEditEnabled(selectedEmployee);
+        view.setDeleteEnabled(selectedEmployee);
         view.setNavigationEnabled(
-                !loading && currentPage > 1, !loading && currentPage < totalPages);
+                available && currentPage > 1, available && currentPage < totalPages);
     }
 
     private void addEmployee() {
-        if (closed || loading || addController != null || editController != null) {
+        if (closed
+                || loading
+                || addController != null
+                || editController != null
+                || deleteController != null) {
             return;
         }
         addController = new AddEmployeeController(repository, new EmployeeFormFrame(view));
@@ -173,6 +182,7 @@ public final class HomeController implements EmployeeRepositoryListener {
                 || loading
                 || addController != null
                 || editController != null
+                || deleteController != null
                 || selected < 0
                 || selected >= rows.size()) {
             return;
@@ -190,7 +200,11 @@ public final class HomeController implements EmployeeRepositoryListener {
 
     private void openSelectedEmployee() {
         int selected = view.getSelectedRow();
-        if (loading || selected < 0 || selected >= rows.size()) {
+        if (closed
+                || loading
+                || deleteController != null
+                || selected < 0
+                || selected >= rows.size()) {
             return;
         }
         if (detailController != null) {
@@ -199,6 +213,31 @@ public final class HomeController implements EmployeeRepositoryListener {
         long employeeId = rows.get(selected).getEmployeeId();
         detailController = new DetailController(repository, new DetailFrame(view), employeeId);
         detailController.open();
+    }
+
+    private void deleteSelectedEmployee() {
+        int selected = view.getSelectedRow();
+        if (closed
+                || loading
+                || addController != null
+                || editController != null
+                || deleteController != null
+                || selected < 0
+                || selected >= rows.size()) {
+            return;
+        }
+        EmployeeShort employee = rows.get(selected);
+        deleteController =
+                new DeleteEmployeeController(
+                        repository,
+                        view,
+                        () -> {
+                            deleteController = null;
+                            view.setDeleting(false);
+                            loadPage(currentPage);
+                        });
+        updateActions();
+        deleteController.delete(employee);
     }
 
     private record Page(int number, long totalPages, long totalCount, List<EmployeeShort> rows) {

@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -43,6 +44,7 @@ public final class HomeFrame extends JFrame {
     private final JTable table = new JTable(tableModel);
     private final JButton addButton = new JButton("Добавить");
     private final JButton editButton = new JButton("Изменить");
+    private final JButton deleteButton = new JButton("Удалить");
     private final JButton openButton = new JButton("Открыть");
     private final JButton previousButton = new JButton("Назад");
     private final JButton nextButton = new JButton("Вперёд");
@@ -51,7 +53,7 @@ public final class HomeFrame extends JFrame {
 
     public HomeFrame() {
         super("Сотрудники");
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
 
         JPanel content = new JPanel(new BorderLayout(0, 12));
         content.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
@@ -61,6 +63,7 @@ public final class HomeFrame extends JFrame {
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         actions.add(addButton);
         actions.add(editButton);
+        actions.add(deleteButton);
         actions.add(openButton);
         toolbar.add(actions, BorderLayout.EAST);
         content.add(toolbar, BorderLayout.NORTH);
@@ -87,6 +90,7 @@ public final class HomeFrame extends JFrame {
 
         openButton.setEnabled(false);
         editButton.setEnabled(false);
+        deleteButton.setEnabled(false);
         previousButton.setEnabled(false);
         nextButton.setEnabled(false);
         setContentPane(content);
@@ -126,6 +130,16 @@ public final class HomeFrame extends JFrame {
         editButton.setEnabled(enabled);
     }
 
+    public void setDeleteEnabled(boolean enabled) {
+        deleteButton.setEnabled(enabled);
+    }
+
+    public void setDeleting(boolean deleting) {
+        deleteButton.setText(deleting ? "Удаление…" : "Удалить");
+        setCursor(
+                Cursor.getPredefinedCursor(deleting ? Cursor.WAIT_CURSOR : Cursor.DEFAULT_CURSOR));
+    }
+
     public void setNavigationEnabled(boolean previous, boolean next) {
         previousButton.setEnabled(previous);
         nextButton.setEnabled(next);
@@ -137,6 +151,10 @@ public final class HomeFrame extends JFrame {
 
     public void setOnEdit(Runnable action) {
         editButton.addActionListener(event -> action.run());
+    }
+
+    public void setOnDelete(Runnable action) {
+        deleteButton.addActionListener(event -> action.run());
     }
 
     public void setOnOpen(Runnable action) {
@@ -188,6 +206,11 @@ public final class HomeFrame extends JFrame {
         addWindowListener(
                 new WindowAdapter() {
                     @Override
+                    public void windowClosing(WindowEvent event) {
+                        action.run();
+                    }
+
+                    @Override
                     public void windowClosed(WindowEvent event) {
                         action.run();
                     }
@@ -196,5 +219,19 @@ public final class HomeFrame extends JFrame {
 
     public void showError(String message) {
         JOptionPane.showMessageDialog(this, message, "Ошибка", JOptionPane.ERROR_MESSAGE);
+    }
+
+    public boolean confirmDeletion(String message) {
+        Object[] options = {"Удалить", "Отмена"};
+        return JOptionPane.showOptionDialog(
+                        this,
+                        message,
+                        "Удаление сотрудника",
+                        JOptionPane.DEFAULT_OPTION,
+                        JOptionPane.WARNING_MESSAGE,
+                        null,
+                        options,
+                        options[1])
+                == 0;
     }
 }

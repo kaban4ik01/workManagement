@@ -5,14 +5,14 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" value="&lt;b&gt;ЛР3. Пункты 1–4 — MVC, наблюдатель и общая форма&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontColor=#333333;" vertex="1" parent="1">
-          <mxGeometry x="30" y="10" width="1200" height="40" as="geometry" />
+        <mxCell id="title" value="&lt;b&gt;ЛР3. Пункты 1–5 — MVC и CRUD сотрудников&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1680" height="40" as="geometry" />
         </mxCell>
         <mxCell id="App" value="&lt;b&gt;App&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ main(args: String[]): void&lt;br&gt;− openRepository(args): EmployeeRepository&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="650" y="80" width="440" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="HomeFrame" value="&lt;b&gt;HomeFrame : JFrame&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− table: JTable&lt;br&gt;+ setRows(rows): void&lt;br&gt;+ getSelectedRow(): int&lt;br&gt;+ setSummary(text): void&lt;br&gt;+ setPageLabel(text): void&lt;br&gt;+ setOpenEnabled(enabled): void&lt;br&gt;+ setNavigationEnabled(previous, next): void&lt;br&gt;+ setOnOpen(action): void&lt;br&gt;+ setOnEdit(action): void&lt;br&gt;+ setEditEnabled(enabled): void&lt;br&gt;+ setOnAdd(action): void&lt;br&gt;+ setAddEnabled(enabled): void&lt;br&gt;+ setOnSelectionChanged(action): void&lt;br&gt;+ setOnPreviousPage(action): void&lt;br&gt;+ setOnNextPage(action): void&lt;br&gt;+ setOnClose(action): void&lt;br&gt;+ showError(message): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
-          <mxGeometry x="30" y="260" width="480" height="350" as="geometry" />
+        <mxCell id="HomeFrame" value="&lt;b&gt;HomeFrame : JFrame&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− table: JTable&lt;br&gt;+ setRows(rows): void&lt;br&gt;+ getSelectedRow(): int&lt;br&gt;+ setSummary(text), setPageLabel(text): void&lt;br&gt;+ setAddEnabled(enabled): void&lt;br&gt;+ setEditEnabled(enabled): void&lt;br&gt;+ setDeleteEnabled(enabled): void&lt;br&gt;+ setOpenEnabled(enabled): void&lt;br&gt;+ setNavigationEnabled(previous, next): void&lt;br&gt;+ setDeleting(deleting): void&lt;br&gt;+ setOnAdd(action), setOnEdit(action): void&lt;br&gt;+ setOnDelete(action), setOnOpen(action): void&lt;br&gt;+ setOnSelectionChanged(action): void&lt;br&gt;+ setOnPreviousPage(action): void&lt;br&gt;+ setOnNextPage(action): void&lt;br&gt;+ setOnClose(action): void&lt;br&gt;+ confirmDeletion(message): boolean&lt;br&gt;+ showError(message): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="480" height="370" as="geometry" />
         </mxCell>
         <mxCell id="DetailFrame" value="&lt;b&gt;DetailFrame : JDialog&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− values: JTextField[7]&lt;br&gt;+ setDetails(details: String[]): void&lt;br&gt;+ setOnClose(action): void&lt;br&gt;+ showError(message): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="1250" y="260" width="480" height="180" as="geometry" />
@@ -20,7 +20,7 @@
         <mxCell id="Listener" value="&lt;b&gt;«interface»&lt;br&gt;EmployeeRepositoryListener&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ onEmployeesChanged(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="650" y="280" width="440" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="HomeController" value="&lt;b&gt;HomeController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: ObservableEmployeeRepository&lt;br&gt;− view: HomeFrame&lt;br&gt;− currentPage: int&lt;br&gt;− rows: List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;− worker: SwingWorker&amp;lt;Page, Void&amp;gt;&lt;br&gt;− detailController: DetailController&lt;br&gt;+ open(): void&lt;br&gt;+ close(): void&lt;br&gt;+ onEmployeesChanged(): void&lt;br&gt;− loadPage(requestedPage): void&lt;br&gt;− openSelectedEmployee(): void&lt;br&gt;− showPage(page): void&lt;br&gt;− editController: EditEmployeeController&lt;br&gt;− editSelectedEmployee(): void&lt;br&gt;− addController: AddEmployeeController&lt;br&gt;− addEmployee(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+        <mxCell id="HomeController" value="&lt;b&gt;HomeController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: ObservableEmployeeRepository&lt;br&gt;− view: HomeFrame&lt;br&gt;− currentPage: int&lt;br&gt;− rows: List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;− worker: SwingWorker&amp;lt;Page, Void&amp;gt;&lt;br&gt;− detailController: DetailController&lt;br&gt;− deleteController: DeleteEmployeeController&lt;br&gt;+ open(), close(): void&lt;br&gt;+ onEmployeesChanged(): void&lt;br&gt;− loadPage(requestedPage): void&lt;br&gt;− addEmployee(), editSelectedEmployee(): void&lt;br&gt;− deleteSelectedEmployee(): void&lt;br&gt;− openSelectedEmployee(): void&lt;br&gt;− showPage(page): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
           <mxGeometry x="30" y="700" width="480" height="330" as="geometry" />
         </mxCell>
         <mxCell id="DetailController" value="&lt;b&gt;DetailController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: ObservableEmployeeRepository&lt;br&gt;− view: DetailFrame&lt;br&gt;− employeeId: long&lt;br&gt;− worker: SwingWorker&amp;lt;Optional&amp;lt;Employee&amp;gt;, Void&amp;gt;&lt;br&gt;+ open(): void&lt;br&gt;+ close(): void&lt;br&gt;+ onEmployeesChanged(): void&lt;br&gt;− refresh(): void&lt;br&gt;− showEmployee(employee): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
@@ -108,7 +108,7 @@
         <mxCell id="detail_employee" value="полная модель" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.7;exitY=1;entryX=0.7;entryY=0;" edge="1" parent="1" source="DetailController" target="Employee">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="legend" value="Чтение — SwingWorker; изменение компонентов Swing — EDT. Добавление — стр. 2; редактирование — стр. 3; общая форма — стр. 4; хранилища ЛР2 — стр. 5." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+        <mxCell id="legend" value="Чтение и запись — SwingWorker; компоненты Swing — EDT. Добавление — стр. 2; редактирование — стр. 3; общая форма — стр. 4; удаление — стр. 5; хранилища ЛР2 — стр. 6." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
           <mxGeometry x="30" y="1360" width="1680" height="40" as="geometry" />
         </mxCell>
       </root>
@@ -390,6 +390,83 @@
         </mxCell>
         <mxCell id="note2" value="Подписи, пустые поля и заполнение данными определяют разные контроллеры. Общая проверка ввода находится в BaseEmployeeFormController." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
           <mxGeometry x="30" y="1410" width="1790" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ЛР3 — удаление">
+    <mxGraphModel grid="1" gridSize="10" page="0" pageWidth="1850" pageHeight="1480" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;ЛР3. Пункт 5 — удаление сотрудника&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=22;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1790" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="HomeFrame" value="&lt;b&gt;HomeFrame : JFrame&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− deleteButton: JButton&lt;br&gt;+ getSelectedRow(): int&lt;br&gt;+ setOnDelete(action): void&lt;br&gt;+ setDeleteEnabled(enabled): void&lt;br&gt;+ setDeleting(deleting): void&lt;br&gt;+ confirmDeletion(message): boolean&lt;br&gt;+ setRows(rows), setPageLabel(text): void&lt;br&gt;+ showError(message): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="120" width="520" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="HomeController" value="&lt;b&gt;HomeController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: ObservableEmployeeRepository&lt;br&gt;− view: HomeFrame&lt;br&gt;− rows: List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;− deleteController: DeleteEmployeeController&lt;br&gt;− deleteSelectedEmployee(): void&lt;br&gt;− updateActions(): void&lt;br&gt;− loadPage(requestedPage): void&lt;br&gt;+ onEmployeesChanged(): void&lt;br&gt;+ close(): void — после окончания записи&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="120" width="540" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="Selected" value="&lt;b&gt;EmployeeShort&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− employeeId: long&lt;br&gt;− shortName: String&lt;br&gt;+ getEmployeeId(): long&lt;br&gt;+ getShortName(): String&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="120" width="500" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="Delete" value="&lt;b&gt;DeleteEmployeeController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: ObservableEmployeeRepository&lt;br&gt;− view: HomeFrame&lt;br&gt;− onFinished: Runnable&lt;br&gt;− started: boolean&lt;br&gt;+ delete(employee: EmployeeShort): void&lt;br&gt;  подтверждение → deleteById(id) [SwingWorker]&lt;br&gt;  завершение / ошибка → onFinished [EDT]&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="590" width="540" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="Obs" value="&lt;b&gt;ObservableEmployeeRepository&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;− repository: EmployeeRepository&lt;br&gt;− listeners: CopyOnWriteArrayList&amp;lt;EmployeeRepositoryListener&amp;gt;&lt;br&gt;+ deleteById(id): void&lt;br&gt;+ getCount(): long&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;br&gt;− notifyListeners(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="1050" width="540" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="Repo" value="&lt;b&gt;«interface»&lt;br&gt;EmployeeRepository&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;+ deleteById(id): void&lt;br&gt;+ getCount(): long&lt;br&gt;+ getKNShortList(k, n): List&amp;lt;EmployeeShort&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="1050" width="500" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Detail" value="&lt;b&gt;DetailController&lt;/b&gt;&lt;hr&gt;&lt;div style=&quot;text-align:left&quot;&gt;«implements» EmployeeRepositoryListener&lt;br&gt;+ onEmployeesChanged(): void&lt;br&gt;− refresh(): void&lt;br&gt;+ close(): void&lt;br&gt;  отсутствующая запись → сообщение и закрытие&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fillColor=#ffffff;strokeColor=#333333;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1050" width="520" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="home_view" value="выбор и доступность действий" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="HomeController" target="HomeFrame">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="selected" value="берёт выбранный объект из rows" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="HomeController" target="Selected">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="create" value="создаёт" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.3;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="HomeController" target="Delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="finished" value="onFinished" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.7;exitY=0;entryX=0.7;entryY=1;" edge="1" parent="1" source="Delete" target="HomeController">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="confirm" value="подтверждение / ошибка" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0;exitY=0.3;entryX=0.5;entryY=1;" edge="1" parent="1" source="Delete" target="HomeFrame">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="delete" value="deleteById(фиксированный ID)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="Delete" target="Obs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="delegate" value="делегирует" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="Obs" target="Repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="observe_home" value="уведомляет → обновить текущую страницу" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=1;exitY=0.2;entryX=1;entryY=0.85;" edge="1" parent="1" source="Obs" target="HomeController">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="1090" />
+              <mxPoint x="1240" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="observe_detail" value="уведомляет об изменении" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;strokeColor=#333333;endArrow=open;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="Obs" target="Detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" value="Подтверждение показывает краткое ФИО и ID; исходно выбрана «Отмена». Отмена или закрытие подтверждения не вызывает запись." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1320" width="1790" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="JSON/YAML: PersistentEmployeeFileRepository меняет активное состояние только после успешной записи. Ошибка не уведомляет наблюдателей." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1370" width="1790" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note3" value="Повторные действия и закрытие главного окна заблокированы до завершения удаления. Пустая последняя страница заменяется последней существующей." style="text;html=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1420" width="1790" height="40" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
